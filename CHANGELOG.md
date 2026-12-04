@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2.5.0)
+## 3.0.0 (2026-12-04)
 
 ### Breaking
 - Writing `.xls` files with `fileFromSheets` is no longer supported and raises a `ValueError`; save as `.xlsx` instead. Reading `.xls` files is unaffected. The unmaintained `xlwt` dependency was removed.
@@ -17,7 +17,7 @@
 - `crateNewFitClass` and `crateNewMultiVariableFitClass` are deprecated aliases of `createNewFitClass` and `createNewMultiVariableFitClass`.
 - The snake_case fit names `dummy_fit`, `exp_fit`, `pow_fit`, `lin_fit`, `pol_fit`, `logistic_fit` and `multi_variable_lin_fit` are deprecated aliases of `dummyFit`, `expFit`, `powFit`, `linFit`, `polFit`, `logisticFit` and `multiVariableLinFit`.
 - The misspelled methods `plotUncertanty` (and variants), `scatterUncertatyAsEllipses`, `printUncertanty` and `getUncertantyContributors` are deprecated aliases of their correctly spelled counterparts (`plotUncertainty`, `scatterUncertaintyAsEllipses`, `printUncertainty`, `getUncertaintyContributors`).
-- All deprecated aliases emit a `DeprecationWarning` and will be removed in pyees 3.0.
+- All deprecated aliases emit a `DeprecationWarning` and will be removed in pyees 4.0.
 
 ### Fixed
 - Plotting fits on plotly figures no longer raises `NotImplementedError`. The unit check now works for plotly figures (single-variable, in-plane and 3D), tracking units per subplot (`row`/`col`) so different subplots may hold different units, while mixing units within one figure or subplot raises a `ValueError`.

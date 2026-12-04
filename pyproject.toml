@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyees"
-version = "2.5.0"
+version = "3.0.0"
 description = "EES but for python. Pyees can be used to perform uncertainty (error) propagation. Furthermore, it can solve nonlinear systems of equations and look up material properties."
 readme = "README.md"
 license = "MIT"
