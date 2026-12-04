@@ -53,7 +53,7 @@ The documentation is split to parts:
  - [Solving](/docs/Solving/Solving.md)
 
 ## Dependencies
-numpy, scipy, matplotlib, plotly, pyfluids, python-calamine, openpyxl and xlwt. All are installed automatically by pip.
+numpy, scipy, odrpack, matplotlib, plotly, pyfluids, python-calamine and openpyxl. All are installed automatically by pip.
 
 ## Contributing
 Set up a development environment with

@@ -1,7 +1,6 @@
 from typing import Any, List
 import numpy as np
 from python_calamine import CalamineWorkbook
-import xlwt
 import openpyxl
 import os.path
 import re
@@ -12,7 +11,7 @@ from .variable import variable, scalarVariable, arrayVariable, unit
 
 
 def fileFromSheets(sheets, fileName: str, sheetNames: str | List[str] | None = None, showUncert: bool = True, prettyUnit: bool = False):
-    """Export one or more sheets to an .xlsx or .xls file.
+    """Export one or more sheets to an .xlsx, .csv or .txt file.
 
     Parameters
     ----------
@@ -49,7 +48,9 @@ class _fileFromSheets():
                 raise ValueError('The length of the sheet names has to be equal to the length of the sheets')
         
         extension = os.path.splitext(fileName)[1]
-        supportedExtensions = ['.xls', '.xlsx', '.csv', '.txt']
+        supportedExtensions = ['.xlsx', '.csv', '.txt']
+        if extension == '.xls':
+            raise ValueError('Writing .xls files is no longer supported as the xlwt package is unmaintained. Save the file as .xlsx instead')
         if extension not in supportedExtensions:
             raise ValueError(f'The file extension is not supported. The supported extension are {supportedExtensions}')
 
@@ -57,41 +58,22 @@ class _fileFromSheets():
             self.saveCsv()
             return
 
-        if extension == '.xls':
-            self.wb = xlwt.Workbook()                            
-            
-            def createSheet():
-                return self.wb.add_sheet()
-        
-            def write(sheet, row, col, value):
-                sheet.write(row, col, value)
-            
-            def getSheet(index, sheetName):
+        self.wb = openpyxl.Workbook()
 
-                name = f'Sheet {index + 1}'
-                if (sheetName is not None):
-                    name = sheetName
+        def createSheet():
+            return self.wb.create_sheet()
 
-                return self.wb.add_sheet(name)
+        def write(sheet, row, col, value):
+            sheet.cell(row+1, col+1, value)
 
-            
-        elif extension == '.xlsx':
-            self.wb = openpyxl.Workbook()
-            
-            def createSheet():
-                return self.wb.create_sheet()
-        
-            def write(sheet, row, col, value):
-                sheet.cell(row+1, col+1, value)
-            
-            def getSheet(index, sheetName):
-                if index > 0:
-                    worksheet = self.createSheet()
-                else:
-                    worksheet = self.wb.active
-                if (sheetName is not None):
-                    worksheet.title = sheetName
-                return worksheet
+        def getSheet(index, sheetName):
+            if index > 0:
+                worksheet = self.createSheet()
+            else:
+                worksheet = self.wb.active
+            if (sheetName is not None):
+                worksheet.title = sheetName
+            return worksheet
             
         self.createSheet = createSheet
         self.write = write

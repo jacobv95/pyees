@@ -74,6 +74,8 @@ fileFromSheets(sheets: sheet | list[sheet], fileName: str, sheetNames: str | lis
 
 A new excel-file is created with one worksheet for each sheet in the input "sheet". Each worksheet will have one column for each variable within the corresponding sheet-object. The first and second row of the worksheet is the name and the unit. The remaining rows of the worksheet is the value and the uncertainty of the variable presented as "A +/- u_a"
 
+The supported file extensions are .xlsx, .csv and .txt. Writing .xls files is not supported, as the xlwt package is unmaintained. Reading .xls files is still supported.
+
 ## List-like methods
 
 The sheet object supports the following methods

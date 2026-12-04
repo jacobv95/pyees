@@ -397,9 +397,12 @@ class test(unittest.TestCase):
         dat = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
         with tempfile.TemporaryDirectory() as outDir:
             fileFromSheets(dat, os.path.join(outDir, "data2_output.xlsx"), "Test Sheet Name")
-            fileFromSheets(dat, os.path.join(outDir, "data2_output.xls"), "Test Sheet Name")
             fileFromSheets(dat, os.path.join(outDir, "data2_output_NoUncert.xlsx"), "Test Sheet Name", showUncert = False)
-            fileFromSheets(dat, os.path.join(outDir, "data2_output_NoUncert.xls"), "Test Sheet Name", showUncert = False)
+
+            ## .xls files cannot be written as the xlwt package is unmaintained
+            with self.assertRaises(ValueError) as context:
+                fileFromSheets(dat, os.path.join(outDir, "data2_output.xls"), "Test Sheet Name")
+            self.assertIn('Writing .xls files is no longer supported', str(context.exception))
         
         
         

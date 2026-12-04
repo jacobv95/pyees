@@ -26,7 +26,6 @@ dependencies = [
     "pyfluids",
     "python_calamine",
     "openpyxl",
-    "xlwt",
 ]
 
 [project.urls]
