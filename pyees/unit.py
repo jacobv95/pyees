@@ -108,15 +108,38 @@ def addNewUnit(newUnit: str, scale: float, existingUnitStr: str, offset: float =
     # check for ambiguity in the unit system
     _checkForAmbiguityInTheUnits()
 
+    # the new unit invalidates previously parsed unit strings
+    unit._parsedUnits.clear()
+
 
 class unit():
     """The unit of a variable. Parses unit strings such as 'L/min' or 'kg/m3'
     and handles conversion to and from the SI unit system."""
 
+    ## cache of parsed unit strings. Cleared by addNewUnit.
+    _parsedUnits = {}
+
     def __init__(self, unitStr=None, unitDict=None, unitDictSI=None, unitStrSI=None, converterToSI=None, unitStrPretty=None):
        
         if unitStr is None:
             unitStr = ''
+
+        ## pure string construction is cached, as parsing is expensive.
+        ## the dicts are copied in and out of the cache, as instances may modify them
+        if unitDict is None and unitDictSI is None and unitStrSI is None and converterToSI is None and unitStrPretty is None:
+            cached = unit._parsedUnits.get(unitStr)
+            if cached is not None:
+                self.unitStr, unitDictCached, unitDictSICached, self.unitStrPretty, self.unitStrSI, self._converterToSI = cached
+                self.unitDict = dict(unitDictCached)
+                self.unitDictSI = dict(unitDictSICached)
+                return
+            self._parse(unitStr, unitDict, unitDictSI, unitStrSI, converterToSI, unitStrPretty)
+            unit._parsedUnits[unitStr] = (self.unitStr, dict(self.unitDict), dict(self.unitDictSI), self.unitStrPretty, self.unitStrSI, self._converterToSI)
+            return
+
+        self._parse(unitStr, unitDict, unitDictSI, unitStrSI, converterToSI, unitStrPretty)
+
+    def _parse(self, unitStr, unitDict, unitDictSI, unitStrSI, converterToSI, unitStrPretty):
 
         if unitDict is None:
             
