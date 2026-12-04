@@ -1,7 +1,7 @@
 # Variables
 
 
-Variables are the backbone of pyees. A variable has a value, a unit and an uncertanty. The value and the uncertanty can be either a float or an array. However they have to have the same size. The unit is a string.
+Variables are the backbone of pyees. A variable has a value, a unit and an uncertainty. The value and the uncertainty can be either a float or an array. However they have to have the same size. The unit is a string.
 
 ```
 var = variable(val: float | list | ndarray, unit: str|None, uncert=None: float | list | ndarray | None)
@@ -9,7 +9,7 @@ var = variable(val: float | list | ndarray, unit: str|None, uncert=None: float |
 
 
 ## Printing
-The uncertanty is printed with one significant digit. The measurement is printed with the same number of decimal places as the uncertanty. This means that if the uncertanty is a factor of 10 larger than the measurement, then the variable is printed as zero.
+The uncertainty is printed with one significant digit. The measurement is printed with the same number of decimal places as the uncertainty. This means that if the uncertainty is a factor of 10 larger than the measurement, then the variable is printed as zero.
 
 ```
 import pyees as pe
@@ -78,9 +78,9 @@ a.convert('m3/h')
 
 
 
-## Uncertanty propagation
+## Uncertainty propagation
 
-If a parameter 'c' is calculated from two parameters: 'a' and 'b', then the uncertanty of 'c' depends on the uncertanty of 'a' and 'b' in the following way.
+If a parameter 'c' is calculated from two parameters: 'a' and 'b', then the uncertainty of 'c' depends on the uncertainty of 'a' and 'b' in the following way.
 
 ```math
 \sigma_C = \sqrt{  \left(\tfrac{\partial C}{\partial A} \sigma_A\right)^2 + \left(\tfrac{\partial C}{\partial B} \sigma_B\right)^2 + 2\tfrac{\partial C}{\partial A}\tfrac{\partial C}{\partial B}\sigma_{AB}}
@@ -117,16 +117,16 @@ print(a)
 
 ## significant contributors
 
-The significant contributors to the uncertanty of a variable 'c' can be found using the getUncertantyContributors() method
+The significant contributors to the uncertainty of a variable 'c' can be found using the getUncertantyContributors() method
 
 ```
 variables, significance = variable.getUncertantyContributors()
 ```
 
  - significance is an array variable which contains the significance of the elements in the output 'variables'.
- - variables in a list of lists. Each element of the list is it self a list which describes where what contributes to the significance. An element of the output 'variables' which has a length of 1 correspondons to the contribution from the uncertanty of that single element in the list. An element of the output 'variables' which has a length of 2 corresponds to the constribution from the covariance between the two elements in the list.
+ - variables in a list of lists. Each element of the list is it self a list which describes where what contributes to the significance. An element of the output 'variables' which has a length of 1 correspondons to the contribution from the uncertainty of that single element in the list. An element of the output 'variables' which has a length of 2 corresponds to the constribution from the covariance between the two elements in the list.
 
- The significance is defined as the ratio of the magnitude of the variance contribution from each contributor to the uncertanty of the parameter c
+ The significance is defined as the ratio of the magnitude of the variance contribution from each contributor to the uncertainty of the parameter c
 
 ```math
 s_i = \frac{\left(\frac{\partial c}{\partial x_i}\sigma_{x_j}\right)^2}{\sum\limits_{j}^{n} \left(\left(\frac{\partial c}{\partial x_j} \sigma_{x_j}\right)^2\right) + \mathop{\sum\limits_{k}^{n} \sum\limits_l^n}\limits_{k\neq l} \left| \frac{\partial c}{\partial x_k}\frac{\partial c}{\partial x_l} \sigma_{x_l, x_k} \right|}

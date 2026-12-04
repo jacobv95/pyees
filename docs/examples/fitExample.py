@@ -1,4 +1,4 @@
-from dataUncert import *
+from pyees import variable, lin_fit
 import matplotlib.pyplot as plt
 
 x = variable([3, 4, 5, 6], 'm', [0.15, 0.3, 0.45, 0.6])

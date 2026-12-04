@@ -36,11 +36,11 @@ sheet = sheetsFromFile(xlFile: str, dataRange: str | list[str], uncertRange: Non
 The excel file has to follow the following structure:
  - The first row is the header
  - The second row is the unit of the data
- - If uncertanty data is given, there has to be an equal number of coloums in the uncertanty range as there is in the data range
+ - If uncertainty data is given, there has to be an equal number of coloums in the uncertainty range as there is in the data range
 
 
-The uncertanty can follow one of two structures:
- 1. There is one row of uncertanty per row in the range of data.
+The uncertainty can follow one of two structures:
+ 1. There is one row of uncertainty per row in the range of data.
  2. The data includes covariance data. Therefore there is one matrix of size nxn for each row in the range of data, where n is the number of different measurements.
 
 Two examples are given:
@@ -62,7 +62,7 @@ print(q2)
 >> [85] +/- [2] [m]
 ```
 
-Notice that the uncertanty of q2 is larger than the uncertanty of q1. This is because example1.xlsx includes information about the covariance of the measurement of a and b.
+Notice that the uncertainty of q2 is larger than the uncertainty of q1. This is because example1.xlsx includes information about the covariance of the measurement of a and b.
 
 
 
@@ -72,7 +72,7 @@ An excel-file can be created from a sheet using the method "fileFromSheets"
 
 fileFromSheets(sheets: sheet | list[sheet], fileName: str, sheetNames: str | list[str] = None, showUncert: bool = True)
 
-A new excel-file is created with one worksheet for each sheet in the input "sheet". Each worksheet will have one coloumn for each variable within the corresponding sheet-object. The first and second row of the worksheet is the name and the unit. The remaining rows of the worksheet is the value and the uncertanty of the variable presented as "A +/- u_a"
+A new excel-file is created with one worksheet for each sheet in the input "sheet". Each worksheet will have one coloumn for each variable within the corresponding sheet-object. The first and second row of the worksheet is the name and the unit. The remaining rows of the worksheet is the value and the uncertainty of the variable presented as "A +/- u_a"
 
 ## List-like methods
 

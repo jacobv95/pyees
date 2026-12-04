@@ -81,8 +81,8 @@ Returns:
  - If the type of the argument 'ax' is matplotlib.axes.Axes then the method returns a list of a single element. That being the matplotlib.lines.Line2D created on the axis. If the type of the argument 'ax' is plotly.graph_objects.Figure then the method returns None.
 
 
-## Plot uncertanty in plane
-The fit class has a function to plot the uncertanty bands of the regression
+## Plot uncertainty in plane
+The fit class has a function to plot the uncertainty bands of the regression
 
 ```
 fit.plotUncertanty(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, index: int, x: list[variable] = None, **kwargs) -> List[matplotlib.lines.Line2D] | None
@@ -117,7 +117,7 @@ Returns:
 
 
 ## Scatter normalized residuals in plane
-The fit class has a function to scatter the normalized residuals. The fit uses orthogonal distance regression when creating the regression. Here the weights of the data points are scaled with respect to the uncertanty of the data. If some of the data has a larger uncertanty than other, then the method fit.scatterResiduals may results in a plot, where it seems as if the regression does not capture the data. However, using the methods fit.scatterNormalizedResiduals could shown, that the regression has captured the data, if it has deemed some of the datapoints less important than others.
+The fit class has a function to scatter the normalized residuals. The fit uses orthogonal distance regression when creating the regression. Here the weights of the data points are scaled with respect to the uncertainty of the data. If some of the data has a larger uncertainty than other, then the method fit.scatterResiduals may results in a plot, where it seems as if the regression does not capture the data. However, using the methods fit.scatterNormalizedResiduals could shown, that the regression has captured the data, if it has deemed some of the datapoints less important than others.
 
 ```
 fit.scatterNormalizedResiduals(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, index: int, **kwargs) -> matplotlib.collections.PathCollection | None
@@ -134,9 +134,9 @@ Returns:
  - If the type of the argument 'ax' is matplotlib.axes.Axes then the method returns a matplotlib.collections.PathCollection objected created on the axis. If the type of the argument 'ax' is plotly.graph_objects.Figure then the method returns None.
 
 
-## Plot uncertanty of inputs in plane
+## Plot uncertainty of inputs in plane
 
-The fit class has a function to plot the uncertanty area of the inputs. The uncertanty of each input are represented as an ellipse under the hood. The ellipses are combined using tangents. From this a matplotlib.pathces.Polygon is created and plottet to the axes.
+The fit class has a function to plot the uncertainty area of the inputs. The uncertainty of each input are represented as an ellipse under the hood. The ellipses are combined using tangents. From this a matplotlib.pathces.Polygon is created and plottet to the axes.
 
 ```
 fit.plotUncertantyOfInputs(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, index: int, n = 100: int, **kwargs) -> matplotlib.patches.Polygon | None
@@ -144,15 +144,15 @@ fit.plotUncertantyOfInputs(ax: matplotlib.axes.Axes | plotly.graph_objects.Figur
 
 Parameters:
 - ax is the axis or figure to plot on
-- index is the index of the input variables which will be used as the x-variable on the axis when plotting the uncertanty of the inputs.
-- n is an integer representing the angle resolution used to plot the uncertanty of the inputs represented as ellipses
+- index is the index of the input variables which will be used as the x-variable on the axis when plotting the uncertainty of the inputs.
+- n is an integer representing the angle resolution used to plot the uncertainty of the inputs represented as ellipses
 - **kwargs are key word arguments for the matplotlib.patches.Polygon 
 
 Returns:
  - If the type of the argument 'ax' is matplotlib.axes.Axes then the method returns a matplotlib.patches.Polygon objected created on the axis. If the type of the argument 'ax' is plotly.graph_objects.Figure then the method returns None.
 
 ## Scatter uncertaty as ellipses
-The fit class has a function to plot the uncertanty area of the inputs. The uncertanty of each input are represented as an ellipse which is plotted as a matplotlib.lines.Line2D.
+The fit class has a function to plot the uncertainty area of the inputs. The uncertainty of each input are represented as an ellipse which is plotted as a matplotlib.lines.Line2D.
 
 ```
 fit.scatterUncertatyAsEllipses(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, index: int, n = 100: int, **kwargs) -> List[matplotlib.lines.Line2D] | None
@@ -160,8 +160,8 @@ fit.scatterUncertatyAsEllipses(ax: matplotlib.axes.Axes | plotly.graph_objects.F
 
 Parameters:
 - ax is the axis or figure to plot on
-- index is the index of the input variables which will be used as the x-variable on the axis when scattering the uncertanty as ellipses.
-- n is an integer representing the angle resolution used to plot the uncertanty of the inputs represented as ellipses
+- index is the index of the input variables which will be used as the x-variable on the axis when scattering the uncertainty as ellipses.
+- n is an integer representing the angle resolution used to plot the uncertainty of the inputs represented as ellipses
 - **kwargs are key word arguments for the list of matplotlib.lines.Line2D 
 
 Returns:

@@ -1,6 +1,6 @@
 # Prop
 
-A wrapper has been built around the pyfluids library. The wrapper creates a dataUncert variable of the property and calculates the uncertanties.
+A wrapper has been built around the pyfluids library. The wrapper creates a pyees variable of the property and calculates the uncertainties.
 
 ```
 out: variable = prop(property: str, fluid: str | list[str], C = None | variable | list[variable], **state)
