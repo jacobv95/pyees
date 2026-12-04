@@ -1,7 +1,7 @@
 import cProfile
 import pstats
 import io
-from variable import variable
+from pyees.variable import variable
 import time    
 pr = cProfile.Profile()
 pr.enable()
