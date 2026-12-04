@@ -27,6 +27,78 @@ def splitPlotlyKeywordArguments(fig, kwargs):
     return kwargs, addTraceKwargs
 
     
+def _checkPlotUnits(ax, xUnit, yUnit, kwargs):
+    """Check that xUnit and yUnit match what was previously drawn on the
+    matplotlib axes or plotly figure, and store them for later checks."""
+    if isinstance(ax, axes.Axes):
+        if hasattr(ax, '_pyees_xUnit'):
+            if ax._pyees_xUnit != xUnit:
+                raise ValueError(f"The x unit of the fit ({xUnit}) is not the same as the x unit of the graph ({ax._pyees_xUnit})")
+        else:
+            setattr(ax, '_pyees_xUnit', xUnit)
+
+        if hasattr(ax, '_pyees_yUnit'):
+            if ax._pyees_yUnit != yUnit:
+                raise ValueError(f"The y unit of the fit ({yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
+        else:
+            setattr(ax, '_pyees_yUnit', yUnit)
+
+        ## detect twin axes
+        for other_ax in ax.figure.axes:
+            if other_ax is ax: continue
+            if other_ax.bbox.bounds == ax.bbox.bounds:
+                ## this is a twin axes
+                if hasattr(other_ax, '_pyees_xUnit'):
+                    if other_ax._pyees_xUnit != xUnit:
+                        raise ValueError(f"The x unit of the fit ({xUnit}) is not the same as the x unit of the graph ({other_ax._pyees_xUnit})")
+                setattr(other_ax, '_pyees_xUnit', xUnit)
+    elif isinstance(ax, go.Figure):
+        ## the units are stored per subplot. A figure without subplots uses the key None
+        if ax._has_subplots():
+            if 'row' not in kwargs or 'col' not in kwargs:
+                raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyword arguments has to include both "row" and "col" ')
+            key = (kwargs['row'], kwargs['col'])
+        else:
+            key = None
+
+        if not hasattr(ax, '_pyees_units'):
+            setattr(ax, '_pyees_units', {})
+
+        if key in ax._pyees_units:
+            graphXUnit, graphYUnit = ax._pyees_units[key]
+            if graphXUnit != xUnit:
+                raise ValueError(f"The x unit of the fit ({xUnit}) is not the same as the x unit of the graph ({graphXUnit})")
+            if graphYUnit != yUnit:
+                raise ValueError(f"The y unit of the fit ({yUnit}) is not the same as the y unit of the graph ({graphYUnit})")
+        else:
+            ax._pyees_units[key] = (xUnit, yUnit)
+    else:
+        raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
+
+
+def _checkPlotYUnit(ax, yUnit, kwargs):
+    """Check only the y unit against what was previously drawn on the axes."""
+    if isinstance(ax, axes.Axes):
+        if hasattr(ax, '_pyees_yUnit'):
+            if ax._pyees_yUnit != yUnit:
+                raise ValueError(f"The y unit of the fit ({yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
+        else:
+            setattr(ax, '_pyees_yUnit', yUnit)
+    elif isinstance(ax, go.Figure):
+        if ax._has_subplots():
+            if 'row' not in kwargs or 'col' not in kwargs:
+                raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyword arguments has to include both "row" and "col" ')
+            key = (kwargs['row'], kwargs['col'])
+        else:
+            key = None
+        if hasattr(ax, '_pyees_units') and key in ax._pyees_units:
+            graphYUnit = ax._pyees_units[key][1]
+            if graphYUnit != yUnit:
+                raise ValueError(f"The y unit of the fit ({yUnit}) is not the same as the y unit of the graph ({graphYUnit})")
+    else:
+        raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
+
+
 class _fit():
     def __init__(self, func, x, y, p0 = None, useParameters = None) -> None:
 
@@ -179,51 +251,7 @@ class _fit():
         return self.func_name() + fr', $R^2 = {self.r_squared.value:.5f}$'
 
     def _checkUnits(self, ax, **kwargs):
-
-        if isinstance(ax, axes.Axes):
-            if hasattr(ax, '_pyees_xUnit'):
-                if ax._pyees_xUnit != self.xUnit:
-                    raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({ax._pyees_xUnit})")
-            else:
-                setattr(ax, '_pyees_xUnit', self.xUnit)
-
-            if hasattr(ax, '_pyees_yUnit'):
-                if ax._pyees_yUnit != self.yUnit:
-                    raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
-            else:
-                setattr(ax, '_pyees_yUnit', self.yUnit)
-
-            ## detect twin axes
-            for other_ax in ax.figure.axes:
-                if other_ax is ax: continue
-                if other_ax.bbox.bounds == ax.bbox.bounds:
-                    ## this is a twin axes
-                    if hasattr(other_ax, '_pyees_xUnit'):
-                        if other_ax._pyees_xUnit != self.xUnit:
-                            raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({other_ax._pyees_xUnit})")
-                    setattr(other_ax, '_pyees_xUnit', self.xUnit)
-        elif isinstance(ax, go.Figure):
-            ## the units are stored per subplot. A figure without subplots uses the key None
-            if ax._has_subplots():
-                if 'row' not in kwargs or 'col' not in kwargs:
-                    raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyworkd arguments has to include both "row" and "col" ')
-                key = (kwargs['row'], kwargs['col'])
-            else:
-                key = None
-
-            if not hasattr(ax, '_pyees_units'):
-                setattr(ax, '_pyees_units', {})
-
-            if key in ax._pyees_units:
-                xUnit, yUnit = ax._pyees_units[key]
-                if xUnit != self.xUnit:
-                    raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({xUnit})")
-                if yUnit != self.yUnit:
-                    raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({yUnit})")
-            else:
-                ax._pyees_units[key] = (self.xUnit, self.yUnit)
-        else:
-            raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
+        _checkPlotUnits(ax, self.xUnit, self.yUnit, kwargs)
         
 
     def scatter(self, ax, showUncert=True, **kwargs):
@@ -478,7 +506,7 @@ class _fit():
 
     def addUnitToYLabel(self, ax, **kwargs):
         
-        self._checkUnits(ax, **kwargs)
+        _checkPlotYUnit(ax, self.yUnit, kwargs)
 
         if isinstance(ax, axes.Axes):
             yLabel = ax.get_ylabel()

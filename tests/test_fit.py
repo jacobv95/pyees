@@ -483,8 +483,68 @@ class test(unittest.TestCase):
         f3 = lin_fit(x, y)
         self.assertAlmostEqual(f3.coefficients[0].value, f2.coefficients[0].value)
 
+    def testMultiVariableFitUnitCheck(self):
+        import plotly.graph_objects as go
+        from plotly.subplots import make_subplots
+        import matplotlib.pyplot as plt
+
+        x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
+        x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])
+        y = variable([10, 5, 20, 15], 'C', [0.5, 0.5, 0.5, 0.5])
+        f = multi_variable_lin_fit([x1, x2], y)
+
+        ## the two planes have different x units and cannot share a matplotlib axes
+        fig, ax = plt.subplots()
+        f.scatterInPlane(ax, 0)
+        with self.assertRaises(ValueError) as context:
+            f.scatterInPlane(ax, 1)
+        self.assertIn('is not the same as the x unit', str(context.exception))
+        f.addUnitToLabels(ax, 0)
+        self.assertIn('m', ax.get_xlabel())
+        self.assertIn('C', ax.get_ylabel())
+        plt.close(fig)
+
+        ## the same applies to a plotly figure without subplots
+        fig = go.Figure()
+        f.scatterInPlane(fig, 0)
+        f.plotInPlane(fig, 0)
+        self.assertEqual(len(fig.data), 2)
+        with self.assertRaises(ValueError) as context:
+            f.scatterInPlane(fig, 1)
+        self.assertIn('is not the same as the x unit', str(context.exception))
+        f.addUnitToLabels(fig, 0)
+
+        ## different subplots may hold different planes
+        fig = make_subplots(rows = 2, cols = 1)
+        f.scatterInPlane(fig, 0, row = 1, col = 1)
+        f.scatterInPlane(fig, 1, row = 2, col = 1)
+        self.assertEqual(len(fig.data), 2)
+        with self.assertRaises(ValueError):
+            f.scatterInPlane(fig, 1, row = 1, col = 1)
+
+    def testMultiVariableFit3DUnitCheck(self):
+        import plotly.graph_objects as go
+
+        x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
+        x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])
+        y = variable([10, 5, 20, 15], 'C', [0.5, 0.5, 0.5, 0.5])
+        f = multi_variable_lin_fit([x1, x2], y)
+
+        x3 = variable([2,1,4,3], 'A', [0.1, 0.1, 0.1, 0.1])
+        g = multi_variable_lin_fit([x1, x3], y)
+
+        ## the unit check works for 3d plots on plotly figures
+        fig = go.Figure()
+        f.addUnitToLabels3D(fig)
+        self.assertIn('m', fig.layout.scene.xaxis.title.text)
+        self.assertIn('s', fig.layout.scene.yaxis.title.text)
+        self.assertIn('C', fig.layout.scene.zaxis.title.text)
+        with self.assertRaises(ValueError) as context:
+            g.addUnitToLabels3D(fig)
+        self.assertIn('is not the same as the y unit', str(context.exception))
+
     def testMonteCarloPolFit(self):   
-        import scipy.odr as odr     
+        from odrpack import odr_fit
         def func(B,x):
             a,b,c = B
             return a*x**2 + b*x + c
@@ -529,10 +589,9 @@ class test(unittest.TestCase):
             if showPlots:
                 x_s.append(x)
                 y_s.append(y)
-            data = odr.Data(x,y, we = wy, wd = wx)
-            regression = odr.ODR(data, odr.Model(func), beta0 = [0] * nParameters)
-            regression = regression.run()       
-            popt = regression.beta
+            data = odr_fit(lambda x, beta: func(beta, x), np.asarray(x), np.asarray(y), [0.0] * nParameters,
+                           weight_x = np.asarray(wx), weight_y = np.asarray(wy))
+            popt = data.beta
             parameterMatrix[i,:] = popt
 
         if showPlots:

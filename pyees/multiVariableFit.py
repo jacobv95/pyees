@@ -11,7 +11,7 @@ from .variable import variable, arrayVariable, scalarVariable
 
 
 
-from .singleVariableFit import _fit, splitPlotlyKeywordArguments
+from .singleVariableFit import _fit, splitPlotlyKeywordArguments, _checkPlotUnits
 
 
 class _multi_variable_fit(_fit):
@@ -190,35 +190,52 @@ class _multi_variable_fit(_fit):
     def predict(self, x):
         return self._func(self.coefficients, x)
 
-    def _checkUnits3D(self, ax):
-        if hasattr(ax, '_pyees_xUnit'):
-            if self.xUnit[0] != ax._pyees_xUnit[0]:
-                raise ValueError(f"The x unit of the fit ({self.xUnit[0]}) is not the same as the x unit of the graph ({ax._pyees_xUnit[0]})")
-            
-            if self.xUnit[1] != ax._pyees_xUnit[1]:
-                raise ValueError(f"The y unit of the fit ({self.xUnit[1]}) is not the same as the y unit of the graph ({ax._pyees_xUnit[1]})")
-            
-            if self.yUnit != ax._pyees_yUnit:
-                raise ValueError(f"The z unit of the fit ({self.yUnit}) is not the same as the z unit of the graph ({ax._pyees_yUnit})")
+    def _checkUnits3D(self, ax, **kwargs):
+        if isinstance(ax, axes.Axes):
+            if hasattr(ax, '_pyees_xUnit'):
+                if self.xUnit[0] != ax._pyees_xUnit[0]:
+                    raise ValueError(f"The x unit of the fit ({self.xUnit[0]}) is not the same as the x unit of the graph ({ax._pyees_xUnit[0]})")
+                
+                if self.xUnit[1] != ax._pyees_xUnit[1]:
+                    raise ValueError(f"The y unit of the fit ({self.xUnit[1]}) is not the same as the y unit of the graph ({ax._pyees_xUnit[1]})")
+                
+                if self.yUnit != ax._pyees_yUnit:
+                    raise ValueError(f"The z unit of the fit ({self.yUnit}) is not the same as the z unit of the graph ({ax._pyees_yUnit})")
+            else:
+                setattr(ax, '_pyees_xUnit', self.xUnit)
+                setattr(ax, '_pyees_yUnit', self.yUnit)
+        elif isinstance(ax, go.Figure):
+            ## the units are stored per subplot. A figure without subplots uses the key None
+            if ax._has_subplots():
+                if 'row' not in kwargs or 'col' not in kwargs:
+                    raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyword arguments has to include both "row" and "col" ')
+                key = (kwargs['row'], kwargs['col'])
+            else:
+                key = None
+
+            if not hasattr(ax, '_pyees_units3d'):
+                setattr(ax, '_pyees_units3d', {})
+
+            if key in ax._pyees_units3d:
+                graphXUnit, graphYUnit, graphZUnit = ax._pyees_units3d[key]
+                if self.xUnit[0] != graphXUnit:
+                    raise ValueError(f"The x unit of the fit ({self.xUnit[0]}) is not the same as the x unit of the graph ({graphXUnit})")
+                if self.xUnit[1] != graphYUnit:
+                    raise ValueError(f"The y unit of the fit ({self.xUnit[1]}) is not the same as the y unit of the graph ({graphYUnit})")
+                if self.yUnit != graphZUnit:
+                    raise ValueError(f"The z unit of the fit ({self.yUnit}) is not the same as the z unit of the graph ({graphZUnit})")
+            else:
+                ax._pyees_units3d[key] = (self.xUnit[0], self.xUnit[1], self.yUnit)
         else:
-            setattr(ax, '_pyees_xUnit', self.xUnit)
-            setattr(ax, '_pyees_yUnit', self.yUnit)           
+            raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
 
-    def _checkUnitsInPlane(self, ax, index):
-        if hasattr(ax, '_pyees_xUnit'):
-            if self.xUnit[index] != ax._pyees_xUnit:
-                raise ValueError(f"The x unit of the fit ({self.xUnit[index]}) is not the same as the x unit of the graph ({ax._pyees_xUnit})")
-            
-            if self.yUnit != ax._pyees_yUnit:
-                raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
-        else:
-            setattr(ax, '_pyees_xUnit', self.xUnit[index])
-            setattr(ax, '_pyees_yUnit', self.yUnit)           
+    def _checkUnitsInPlane(self, ax, index, **kwargs):
+        _checkPlotUnits(ax, self.xUnit[index], self.yUnit, kwargs)
 
 
     def scatterInPlane(self, ax, index, showUncert=True, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
 
         if all(self.xUncert[index] == 0) and all(self.yUncert == 0):
             showUncert = False
@@ -254,7 +271,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
         
     def scatterNormalizedResidualsInPlane(self, ax, index, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         np.seterr('ignore')
         scale = variable(np.array([1 / ((elemX**2 + elemY**2)**(1/2)) for elemX, elemY in zip(self._sx[index], self._sy)]))
         normRes = scale * self._residualY
@@ -283,7 +300,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def scatterResidualsInPlane(self, ax, index, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         if isinstance(ax, axes.Axes):
             if 'label' not in kwargs:
                 kwargs['label'] = 'Residuals'
@@ -307,7 +324,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plotDataInPlane(self, ax, index, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         if isinstance(ax, axes.Axes):
             if 'label' not in kwargs:
                 kwargs['label'] = 'Data'
@@ -329,7 +346,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plotUncertantyInPlane(self, ax, index, x = None, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         if x is None:
             x = []
             for i in range(len(self.xVal)):
@@ -371,7 +388,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plotResidualsInPlane(self, ax, index, **kwargs):    
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         x = []
         y = []
         for i in range(len(self.xVal[index])):
@@ -404,7 +421,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
       
     def plotInPlane(self, ax, index, x=None, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         if x is None:
             x = []
             for i in range(len(self.xVal)):
@@ -461,7 +478,7 @@ class _multi_variable_fit(_fit):
 
     
     def addUnitToXLabel3D(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits3D(ax, **kwargs)
         if isinstance(ax, axes.Axes):
             xLabel = ax.get_xlabel()
             if xLabel:
@@ -494,7 +511,7 @@ class _multi_variable_fit(_fit):
 
 
     def addUnitToYLabel3D(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits3D(ax, **kwargs)
         if isinstance(ax, axes.Axes):
             yLabel = ax.get_ylabel()
             if yLabel:
@@ -529,7 +546,7 @@ class _multi_variable_fit(_fit):
 
 
     def addUnitToZLabel3D(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits3D(ax, **kwargs)
         if isinstance(ax, axes.Axes):
             zLabel = ax.get_zlabel()
             if zLabel:
@@ -563,7 +580,7 @@ class _multi_variable_fit(_fit):
 
 
     def addUnitToXLabel(self, ax, index, **kwargs):
-        self._checkUnitsInPlane(ax, index)
+        self._checkUnitsInPlane(ax, index, **kwargs)
         if isinstance(ax, axes.Axes):
             xLabel = ax.get_xlabel()
             if xLabel:
@@ -609,7 +626,7 @@ class _multi_variable_fit(_fit):
 
     def plot3D(self, ax, x=None,  n = 100, **kwargs):
         
-        self._checkUnits3D(ax)
+        self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
             raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
         
@@ -667,7 +684,7 @@ class _multi_variable_fit(_fit):
 
     def plotUncertanty3D(self, ax, x=None, n=100, **kwargs):
         
-        self._checkUnits3D(ax)
+        self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
             raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
         
@@ -737,7 +754,7 @@ class _multi_variable_fit(_fit):
 
     def scatter3D(self, ax, showUncert = True, **kwargs):
         
-        self._checkUnits3D(ax)
+        self._checkUnits3D(ax, **kwargs)
             
 
         if (len(self.xVal) != 2):
@@ -779,7 +796,7 @@ class _multi_variable_fit(_fit):
         
     def plotResiduals3D(self, ax, **kwargs):    
 
-        self._checkUnits3D(ax)
+        self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
             raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
 
