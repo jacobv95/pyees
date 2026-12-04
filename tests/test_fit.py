@@ -579,6 +579,7 @@ class test(unittest.TestCase):
 
     def testMonteCarloPolFit(self):   
         from odrpack import odr_fit
+        np.random.seed(42)  # the test compares distributions; a seed keeps it deterministic
         def func(B,x):
             a,b,c = B
             return a*x**2 + b*x + c
