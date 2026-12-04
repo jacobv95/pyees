@@ -355,7 +355,7 @@ class _solve:
                         xii._addDependent(res,  Jinv[currentIndex, i] / xii._unitObject._converterToSI.scale)
                     currentIndex +=1
 
-        ## calculate the uncertanty of all variables
+        ## calculate the uncertainty of all variables
         for xi in self.x:
             for xii in xi:
                 xii._calculateUncertainty()

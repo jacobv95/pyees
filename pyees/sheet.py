@@ -294,7 +294,7 @@ class _sheetsFromFile():
         if col is None:
             return None
         if not isinstance(col, str):
-            raise ValueError('The coloumn has to be a string')
+            raise ValueError('The column has to be a string')
         num = 0
         for c in col:
             if c in string.ascii_letters:
@@ -359,7 +359,7 @@ class _sheetsFromFile():
             if uncertRange is not None:
                 nUncertColoumns = len(uncertRange)
                 if nDataColoumns != nUncertColoumns:
-                    raise ValueError('The number of data coloumns does not match the number of uncertanty coloumn')
+                    raise ValueError('The number of data columns does not match the number of uncertainty column')
                         
             ## get the headers and the units
             headers, units, workbook = workbook[0], workbook[1], workbook[2:]
@@ -422,7 +422,7 @@ class _sheetsFromFile():
                             validUncert = True
                             break
                     if not validUncert:
-                        raise ValueError("There is no valid uncertanty in the data sheet")
+                        raise ValueError("There is no valid uncertainty in the data sheet")
                     
             if uncertIsZero:
                 n = len(data)
@@ -432,7 +432,7 @@ class _sheetsFromFile():
             nUncert = len(uncert[0])
             for u in uncert:
                 if len(u) != nUncert:
-                    raise ValueError('The uncertanty coloumns does not have an equal length')
+                    raise ValueError('The uncertainty columns does not have an equal length')
 
 
 
@@ -442,7 +442,7 @@ class _sheetsFromFile():
                 if nUncert == nData * nDataColoumns:
                     containsCovariace = True
                 else:
-                    raise ValueError('The number of rows in the uncertanty does not match the data')
+                    raise ValueError('The number of rows in the uncertainty does not match the data')
                 
             if not containsCovariace:
                 variables = []
@@ -468,7 +468,7 @@ class _sheetsFromFile():
                             if cov[i,j] != cov[j,i]:
                                 raise ValueError("The covariances has to be symmetric")
                 
-                ## get the uncertanty as the diagonal of each covariance matrix
+                ## get the uncertainty as the diagonal of each covariance matrix
                 uncert = []
                 for i in range(len(list(dataRange))):
                     uncert.append(np.array([np.sqrt(cov[i,i]) for cov in covariances]))

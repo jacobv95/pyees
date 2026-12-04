@@ -643,7 +643,7 @@ class test(unittest.TestCase):
 
             self.assertRelativeDifference(x.value[i], correct.value[i], tol)
             if checkUncert:
-                ## TODO The uncertanty of an output may not be correct as the value is moved in to the feasible range
+                ## TODO The uncertainty of an output may not be correct as the value is moved in to the feasible range
                 self.assertRelativeDifference(x.uncert[i], correct.uncert[i], tol)
 
     def testSolveWithParametricsWithDifferentUnits(self):

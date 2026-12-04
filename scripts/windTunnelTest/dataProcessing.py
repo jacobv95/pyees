@@ -291,7 +291,7 @@ for test in tests:
     for meas in data:
         for elem in meas:
             elem._uncert = 0
-    fileFromSheets(data, os.path.join(baseDir, f'{test.number}/calculatedValuesWithoutUncertanty.xlsx'))
+    fileFromSheets(data, os.path.join(baseDir, f'{test.number}/calculatedValuesWithoutUncertainty.xlsx'))
 
 
 

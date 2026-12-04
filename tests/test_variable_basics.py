@@ -90,22 +90,22 @@ class test(unittest.TestCase):
 
         with self.assertRaises(Exception) as context:
             variable(1.3, 'm', [1.0, 2.3])
-        self.assertTrue("The lenght of the value has to be equal to the lenght of the uncertanty" in str(
+        self.assertTrue("The length of the value has to be equal to the length of the uncertainty" in str(
             context.exception))
 
         with self.assertRaises(Exception) as context:
             variable(1.3, 'm', np.array([1.0, 2.3]))
-        self.assertTrue("The lenght of the value has to be equal to the lenght of the uncertanty" in str(
+        self.assertTrue("The length of the value has to be equal to the length of the uncertainty" in str(
             context.exception))
 
         with self.assertRaises(Exception) as context:
             variable(np.array([1.0, 2.3]), 'm', 1.5)
-        self.assertTrue("The lenght of the value has to be equal to the lenght of the uncertanty" in str(
+        self.assertTrue("The length of the value has to be equal to the length of the uncertainty" in str(
             context.exception))
 
         with self.assertRaises(Exception) as context:
             variable([1.0, 2.3], 'm', 1.5)
-        self.assertTrue("The lenght of the value has to be equal to the lenght of the uncertanty" in str(
+        self.assertTrue("The length of the value has to be equal to the length of the uncertainty" in str(
             context.exception))
 
         a = variable(1, 'm')

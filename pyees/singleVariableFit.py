@@ -18,7 +18,7 @@ def splitPlotlyKeywordArguments(fig, kwargs):
     if fig._has_subplots():
         
         if ('row' not in kwargs or 'col' not in kwargs):
-            raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyworkd arguments has to include both "row" and "col" ')
+            raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyword arguments has to include both "row" and "col" ')
         
         addTraceKwargs['row'] = kwargs['row']
         addTraceKwargs['col'] = kwargs['col']
@@ -553,7 +553,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plotUncertaintyOfInputs(self, ax, n = 100, **kwargs):
-        ## TODO support inputs with zero uncertanty in the x or the y direction
+        ## TODO support inputs with zero uncertainty in the x or the y direction
         self._checkUnits(ax, **kwargs)
         class Ellipse:
             def __init__(self, x, y, w, h):

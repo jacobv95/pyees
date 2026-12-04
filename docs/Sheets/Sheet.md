@@ -27,8 +27,8 @@ sheet = sheetsFromFile(xlFile: str, dataRange: str | list[str], uncertRange: Non
 ```
 
  - xlFile - path to the excel file to be read
- - dataRange - The coloumns with the data. The start coloumn and the end coloum has to be seperated with a hyphen (-)
- - uncertRange - The coloumns with the data. The start coloumn and the end coloum has to be seperated with a hyphen (-)
+ - dataRange - The columns with the data. The start column and the end column has to be separated with a hyphen (-)
+ - uncertRange - The columns with the data. The start column and the end column has to be separated with a hyphen (-)
  - sheets - the index of the sheets to read from
  - return - a list of sheets or a sheet-object based on the length in the inputs
 
@@ -36,7 +36,7 @@ sheet = sheetsFromFile(xlFile: str, dataRange: str | list[str], uncertRange: Non
 The excel file has to follow the following structure:
  - The first row is the header
  - The second row is the unit of the data
- - If uncertainty data is given, there has to be an equal number of coloums in the uncertainty range as there is in the data range
+ - If uncertainty data is given, there has to be an equal number of columns in the uncertainty range as there is in the data range
 
 
 The uncertainty can follow one of two structures:
@@ -72,7 +72,7 @@ An excel-file can be created from a sheet using the method "fileFromSheets"
 
 fileFromSheets(sheets: sheet | list[sheet], fileName: str, sheetNames: str | list[str] = None, showUncert: bool = True)
 
-A new excel-file is created with one worksheet for each sheet in the input "sheet". Each worksheet will have one coloumn for each variable within the corresponding sheet-object. The first and second row of the worksheet is the name and the unit. The remaining rows of the worksheet is the value and the uncertainty of the variable presented as "A +/- u_a"
+A new excel-file is created with one worksheet for each sheet in the input "sheet". Each worksheet will have one column for each variable within the corresponding sheet-object. The first and second row of the worksheet is the name and the unit. The remaining rows of the worksheet is the value and the uncertainty of the variable presented as "A +/- u_a"
 
 ## List-like methods
 

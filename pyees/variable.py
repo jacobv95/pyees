@@ -64,7 +64,7 @@ class scalarVariable():
             unitObject, unit) else unit(unitObject)
         self._uncertSI = self.uncert * self._unitObject._converterToSI.scale
 
-        # uncertanty
+        # uncertainty
         self.dependsOn = {}
         self.covariance = {}
 
@@ -103,7 +103,7 @@ class scalarVariable():
         else:
             digitsValue = 0
 
-        # uncertanty
+        # uncertainty
         if digitsUncert > 0:
             uncert = f'{uncert:.{1}g}'
         else:
@@ -877,7 +877,7 @@ class arrayVariable(scalarVariable):
         else:
             digitsValue = 0
 
-        # uncertanty
+        # uncertainty
         if digitsUncert > 0:
             uncert = f'{uncert:.{1}g}'
         else:
@@ -936,7 +936,7 @@ class arrayVariable(scalarVariable):
             out += rf'{space}{unitStr}'
             return out
         else:
-            # find number of significant digits in uncertanty
+            # find number of significant digits in uncertainty
             out = r''
             out += r'['
             for i, elem in enumerate(valStr):
@@ -1021,7 +1021,7 @@ class arrayVariable(scalarVariable):
         val = np.mean(self.value)
 
         # create the new variable
-        # add dependencies and calculate the uncertanty
+        # add dependencies and calculate the uncertainty
         var = variable(val, self.unit)
         n = len(self)
         for elem in self:
@@ -1099,14 +1099,14 @@ def variable(value, unit='', uncert=None):
         if isinstance(value, np.ndarray):
             if not isinstance(uncert, np.ndarray):
                 raise ValueError(
-                    'The lenght of the value has to be equal to the lenght of the uncertanty')
+                    'The length of the value has to be equal to the length of the uncertainty')
             if len(uncert) != len(value):
                 raise ValueError(
-                    'The lenght of the value has to be equal to the lenght of the uncertanty')
+                    'The length of the value has to be equal to the length of the uncertainty')
         else:
             if isinstance(uncert, np.ndarray):
                 raise ValueError(
-                    'The lenght of the value has to be equal to the lenght of the uncertanty')
+                    'The length of the value has to be equal to the length of the uncertainty')
 
     if isinstance(value, np.ndarray):
         return arrayVariable(value=value, unitStr=unit, uncert=uncert)

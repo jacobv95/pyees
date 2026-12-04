@@ -641,7 +641,7 @@ class _multi_variable_fit(_fit):
         
         self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
-            raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
+            raise ValueError('You do not have exactly two independent variable. Therefore you cannot plot the data in 3D')
         
         if x is None:
             x = []
@@ -699,7 +699,7 @@ class _multi_variable_fit(_fit):
         
         self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
-            raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
+            raise ValueError('You do not have exactly two independent variable. Therefore you cannot plot the data in 3D')
         
         if x is None:
             x = []
@@ -771,7 +771,7 @@ class _multi_variable_fit(_fit):
             
 
         if (len(self.xVal) != 2):
-            raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
+            raise ValueError('You do not have exactly two independent variable. Therefore you cannot plot the data in 3D')
 
         if all(self.xUncert[0] == 0) and all(self.xUncert[1] == 0) and all(self.yUncert == 0):
             showUncert = False
@@ -811,7 +811,7 @@ class _multi_variable_fit(_fit):
 
         self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):
-            raise ValueError('You do not have excatly two independent variable. Therefore you cannot plot the data in 3D')
+            raise ValueError('You do not have exactly two independent variable. Therefore you cannot plot the data in 3D')
 
         x = []
         y = []

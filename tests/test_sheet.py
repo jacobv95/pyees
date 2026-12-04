@@ -55,7 +55,7 @@ class test(unittest.TestCase):
         self.assertEqual(c1.unit, c2.unit)
         np.testing.assert_array_equal(c1.uncert, c2.uncert)
                 
-    def testReadUncertanty(self):        
+    def testReadUncertainty(self):        
         dat = sheetsFromFile(os.path.join(dataDir, 'data3.xlsx'), 'A-B', 'C-D')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'm')

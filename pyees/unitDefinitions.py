@@ -327,7 +327,7 @@ _knownCharacters = ''.join(_knownCharacters)
 _knownCharacters += '-/ 0123456789.()'
 _knownCharacters = set(_knownCharacters)
 
-# check if all unit and prefix combinations can be distiguished
+# check if all unit and prefix combinations can be distinguished
 _unitPrefixCombinations = []
 for u in _knownUnits:
     _unitPrefixCombinations += [u]

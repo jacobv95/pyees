@@ -43,9 +43,9 @@ class test(unittest.TestCase):
     def assertRelativeDifference(self, a, b, r):
         assert abs(a-b) < abs(b * r), f"The value {a} and {b} has a greater relative difference than {r}. The difference was {abs(a-b)} and was allowed to be {abs(b*r)}"
   
-    def testUncertanty(self):
+    def testUncertainty(self):
 
-        # constant fit with uncertanty
+        # constant fit with uncertainty
         for i in range(2, 15):
             x = list(range(1, i + 1))
             y = [10] * i

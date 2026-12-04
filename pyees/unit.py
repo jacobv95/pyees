@@ -58,7 +58,7 @@ def _checkForAmbiguityInTheUnits():
                 raise ValueError(f'The unit {unit} was not found.')
 
             raise ValueError(
-                f'The unit {elem} can be interpreted as a {unitType1} ({elem}) or a {unitType2} in the unit "{unit}" with the prefix "{prefix}". This cannot be distiguished.')
+                f'The unit {elem} can be interpreted as a {unitType1} ({elem}) or a {unitType2} in the unit "{unit}" with the prefix "{prefix}". This cannot be distinguished.')
 
 
 def addNewUnit(newUnit: str, scale: float, existingUnitStr: str, offset: float = 0):
