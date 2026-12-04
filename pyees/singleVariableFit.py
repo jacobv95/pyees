@@ -175,24 +175,22 @@ class _fit():
     def __str__(self):
         return self.func_name() + fr', $R^2 = {self.r_squared.value:.5f}$'
 
-    def _checkUnits(self, ax):
+    def _checkUnits(self, ax, **kwargs):
 
-        if hasattr(ax, '_pyees_xUnit'):
-            if ax._pyees_xUnit != self.xUnit:
-                raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({ax._pyees_xUnit})")
-        else:
-            setattr(ax, '_pyees_xUnit', self.xUnit)
-        
-        if hasattr(ax, '_pyees_yUnit'):
-            if ax._pyees_yUnit != self.yUnit:
-                raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
-        else:
-            setattr(ax, '_pyees_yUnit', self.yUnit)
-
-
-        ## detect twin axes
         if isinstance(ax, axes.Axes):
-            
+            if hasattr(ax, '_pyees_xUnit'):
+                if ax._pyees_xUnit != self.xUnit:
+                    raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({ax._pyees_xUnit})")
+            else:
+                setattr(ax, '_pyees_xUnit', self.xUnit)
+
+            if hasattr(ax, '_pyees_yUnit'):
+                if ax._pyees_yUnit != self.yUnit:
+                    raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
+            else:
+                setattr(ax, '_pyees_yUnit', self.yUnit)
+
+            ## detect twin axes
             for other_ax in ax.figure.axes:
                 if other_ax is ax: continue
                 if other_ax.bbox.bounds == ax.bbox.bounds:
@@ -202,13 +200,31 @@ class _fit():
                             raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({other_ax._pyees_xUnit})")
                     setattr(other_ax, '_pyees_xUnit', self.xUnit)
         elif isinstance(ax, go.Figure):
-            raise NotImplementedError()
+            ## the units are stored per subplot. A figure without subplots uses the key None
+            if ax._has_subplots():
+                if 'row' not in kwargs or 'col' not in kwargs:
+                    raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyworkd arguments has to include both "row" and "col" ')
+                key = (kwargs['row'], kwargs['col'])
+            else:
+                key = None
+
+            if not hasattr(ax, '_pyees_units'):
+                setattr(ax, '_pyees_units', {})
+
+            if key in ax._pyees_units:
+                xUnit, yUnit = ax._pyees_units[key]
+                if xUnit != self.xUnit:
+                    raise ValueError(f"The x unit of the fit ({self.xUnit}) is not the same as the x unit of the graph ({xUnit})")
+                if yUnit != self.yUnit:
+                    raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({yUnit})")
+            else:
+                ax._pyees_units[key] = (self.xUnit, self.yUnit)
         else:
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
         
 
     def scatter(self, ax, showUncert=True, **kwargs):
-        self._checkUnits(ax)            
+        self._checkUnits(ax, **kwargs)            
 
         if all(self.xUncert == 0) and all(self.yUncert == 0):
             showUncert = False
@@ -243,7 +259,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
         
     def scatterNormalizedResiduals(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
 
         np.seterr('ignore')
         scale = variable(np.array([1 / ((elemX**2 + elemY**2)**(1/2)) for elemX, elemY in zip(self._sx, self._sy)]))
@@ -273,7 +289,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def scatterResiduals(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         
         if isinstance(ax, axes.Axes):
             if 'label' not in kwargs:
@@ -298,7 +314,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plotData(self, ax, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         if isinstance(ax, axes.Axes):
             if 'label' not in kwargs:
                 kwargs['label'] = 'Data'
@@ -325,7 +341,7 @@ class _fit():
         return self._func(self.coefficients, x)
 
     def plotResiduals(self, ax, **kwargs):    
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         x = []
         y = []
         for i in range(len(self.xVal)):
@@ -358,7 +374,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
       
     def plotUncertanty(self, ax, x = None, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         if x is None:
             x = variable(np.linspace(np.min(self.xVal), np.max(self.xVal), 100), self.xUnit)
         else:
@@ -388,7 +404,7 @@ class _fit():
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
     def plot(self, ax, x=None, **kwargs):
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         if x is None:
             x = variable(np.linspace(np.min(self.xVal), np.max(self.xVal), 100), self.xUnit)
         else:
@@ -459,11 +475,7 @@ class _fit():
 
     def addUnitToYLabel(self, ax, **kwargs):
         
-        if hasattr(ax, '_pyees_xUnit'):
-            if ax._pyees_yUnit != self.yUnit:
-                raise ValueError(f"The y unit of the fit ({self.yUnit}) is not the same as the y unit of the graph ({ax._pyees_yUnit})")
-        else:
-            setattr(ax, '_pyees_yUnit', self.yUnit)
+        self._checkUnits(ax, **kwargs)
 
         if isinstance(ax, axes.Axes):
             yLabel = ax.get_ylabel()
@@ -498,7 +510,7 @@ class _fit():
 
     def plotUncertantyOfInputs(self, ax, n = 100, **kwargs):
         ## TODO support inputs with zero uncertanty in the x or the y direction
-        self._checkUnits(ax)
+        self._checkUnits(ax, **kwargs)
         class Ellipse:
             def __init__(self, x, y, w, h):
                 self.x = x

@@ -10,6 +10,9 @@
 ### Deprecated
 - `crateNewFitClass` and `crateNewMultiVariableFitClass` are deprecated aliases of `createNewFitClass` and `createNewMultiVariableFitClass`. They emit a `DeprecationWarning` and will be removed in a future release.
 
+### Fixed
+- Plotting fits on plotly figures no longer raises `NotImplementedError`. The unit check now works for plotly figures, tracking units per subplot (`row`/`col`) so different subplots may hold different units, while mixing units within one figure or subplot raises a `ValueError`.
+
 ### Changed
 - `logarithmic.add`, `logarithmic.sub` and `logarithmic.mean` no longer mutate their input variables; they operate on copies.
 - Tests moved out of the package into `tests/` and run with pytest; the test data moved to `tests/data/`.

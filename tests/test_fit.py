@@ -1,7 +1,6 @@
 import unittest
 import numpy as np
 import matplotlib.pyplot as plt
-import pytest
 
 from pyees.fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, createNewFitClass, multi_variable_lin_fit, createNewMultiVariableFitClass
 
@@ -582,7 +581,6 @@ class test(unittest.TestCase):
             plt.show()
                         
 
-    @pytest.mark.xfail(reason="fit._checkUnits raises NotImplementedError for plotly figures (pre-existing bug)")
     def testPlotly(self):
             
         ## define some data and create a fit-object
@@ -605,6 +603,10 @@ class test(unittest.TestCase):
         ax.set_xlabel('Time')
         ax.set_ylabel('Volume')
         f.addUnitToLabels(ax)
+        self.assertIn('Time', ax.get_xlabel())
+        self.assertIn('min', ax.get_xlabel())
+        self.assertIn('Volume', ax.get_ylabel())
+        self.assertIn('L', ax.get_ylabel())
         if showPlots:
             plt.show()
         
@@ -613,17 +615,31 @@ class test(unittest.TestCase):
         import plotly.graph_objects as go
         fig = go.Figure()
         f.scatter(fig)
+        self.assertEqual(len(fig.data), 1)
+        self.assertEqual(fig.data[0].mode, 'markers')
+        np.testing.assert_array_almost_equal(fig.data[0].x, x.value)
+        np.testing.assert_array_almost_equal(fig.data[0].y, y.value)
+        np.testing.assert_array_almost_equal(fig.data[0].error_x['array'], x.uncert)
+        np.testing.assert_array_almost_equal(fig.data[0].error_y['array'], y.uncert)
+
         f.plot(fig)
-        f.plotData(fig)
-        f.plotUncertanty(fig)
-        f.scatterResiduals(fig)
-        f.scatterNormalizedResiduals(fig)
-        f.plotUncertantyOfInputs(fig)
-        f.scatterUncertatyAsEllipses(fig)
-        f.plotResiduals(ax, color = 'black', linestyle = 'dashed')
+        self.assertEqual(len(fig.data), 2)
+        self.assertEqual(fig.data[1].mode, 'lines')
+
+        for plotMethod in [f.plotData, f.plotUncertanty, f.scatterResiduals,
+                           f.scatterNormalizedResiduals, f.plotUncertantyOfInputs,
+                           f.scatterUncertatyAsEllipses, f.plotResiduals]:
+            nTraces = len(fig.data)
+            plotMethod(fig)
+            self.assertGreater(len(fig.data), nTraces)
+
         fig.update_yaxes(title = 'Volume')
         fig.update_xaxes(title = "Time")
         f.addUnitToLabels(fig)
+        self.assertIn('Time', fig.layout.xaxis.title.text)
+        self.assertIn('min', fig.layout.xaxis.title.text)
+        self.assertIn('Volume', fig.layout.yaxis.title.text)
+        self.assertIn('L', fig.layout.yaxis.title.text)
         if showPlots:
             fig.show()
         
@@ -631,18 +647,65 @@ class test(unittest.TestCase):
         from plotly.subplots import make_subplots
         fig = make_subplots(rows=2, cols = 1)
         f.scatter(fig, row = 2, col = 1)
+        self.assertEqual(len(fig.data), 1)
+        self.assertEqual(fig.data[0].xaxis, 'x2')
+        self.assertEqual(fig.data[0].yaxis, 'y2')
         f.plot(fig, row = 2, col = 1)
         f.plotData(fig, row = 2, col = 1),
         f.plotUncertanty(fig, row = 2, col = 1)
         f.scatterResiduals(fig, row = 1, col = 1)
+        self.assertEqual(fig.data[-1].xaxis, 'x')
+        self.assertEqual(fig.data[-1].yaxis, 'y')
         f.scatterNormalizedResiduals(fig, row = 1, col = 1)
         f.plotUncertantyOfInputs(fig, row = 2, col = 1)
         f.scatterUncertatyAsEllipses(fig, row = 2, col = 1)
         fig.get_subplot(col = 1, row = 2).xaxis.title = "Time"
         fig.get_subplot(col = 1, row = 2).yaxis.title = "Volume"
         f.addUnitToLabels(fig, col = 1, row = 2)
+        xTitle = fig.get_subplot(col = 1, row = 2).xaxis.title.text
+        yTitle = fig.get_subplot(col = 1, row = 2).yaxis.title.text
+        self.assertIn('Time', xTitle)
+        self.assertIn('min', xTitle)
+        self.assertIn('Volume', yTitle)
+        self.assertIn('L', yTitle)
         if showPlots:
             fig.show()
+
+    def testPlotlyUnitCheck(self):
+        import plotly.graph_objects as go
+        from plotly.subplots import make_subplots
+
+        f = lin_fit(variable([1,2,3], 'min', [0.3, 1.2, 2.1]), variable([5,9,11], 'L', [2.5, 5.3, 7.8]))
+        g = lin_fit(variable([1,2,3], 'm'), variable([5,9,11], 'L'))
+        h = lin_fit(variable([1,2,3], 'min'), variable([5,9,11], 'C'))
+
+        ## a fit with a different x unit cannot be drawn on the same figure
+        fig = go.Figure()
+        f.scatter(fig)
+        with self.assertRaises(ValueError) as context:
+            g.scatter(fig)
+        self.assertIn('is not the same as the x unit', str(context.exception))
+
+        ## a fit with a different y unit cannot be drawn on the same figure
+        with self.assertRaises(ValueError) as context:
+            h.plot(fig)
+        self.assertIn('is not the same as the y unit', str(context.exception))
+
+        ## different subplots of the same figure may hold different units
+        fig = make_subplots(rows = 2, cols = 1)
+        f.scatter(fig, row = 1, col = 1)
+        g.scatter(fig, row = 2, col = 1)
+        self.assertEqual(len(fig.data), 2)
+
+        ## but the units are checked within each subplot
+        with self.assertRaises(ValueError) as context:
+            g.scatter(fig, row = 1, col = 1)
+        self.assertIn('is not the same as the x unit', str(context.exception))
+
+        ## row and col are required on a figure with subplots
+        with self.assertRaises(ValueError) as context:
+            f.scatter(fig)
+        self.assertIn('has to include both "row" and "col"', str(context.exception))
 
 if __name__ == '__main__':
     showPlots = False
