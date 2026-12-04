@@ -1,7 +1,7 @@
 import os
 import unittest
 import openpyxl
-import pytest
+from pyfluids import Fluid, FluidsList, Input, HumidAir, InputHumidAir, Mixture
 
 
 from pyees.prop import prop
@@ -310,18 +310,26 @@ class test(unittest.TestCase):
         
 
 
-    @pytest.mark.xfail(reason="expected mixture densities depend on the installed pyfluids/CoolProp version")
+    ## the expected property values are looked up directly from CoolProp
+    ## through pyfluids, so they do not depend on the CoolProp version
     def testExamples(self):
+        expectedMu = Fluid(FluidsList.MPG, 60).with_state(
+            Input.pressure(100e3), Input.temperature(-20)).dynamic_viscosity
         mu = prop('dynamic_viscosity', 'MPG', C = variable(60,'%'), p = variable(100e3, 'Pa'), t = variable(-20, 'C'))
-        self.assertAlmostEqual(mu.value, 0.13907391053938878)
+        self.assertAlmostEqual(mu.value, expectedMu)
         self.assertEqual(mu.unit, 'Pa-s')
         
+        expectedRho = Mixture([FluidsList.Water, FluidsList.Ethanol], [60, 40]).with_state(
+            Input.pressure(200e3), Input.temperature(4)).density
         rho = prop('density', ['water', 'Ethanol'], C = [variable(60, '%'), variable(40, '%')], p = variable(200e3, 'Pa'), T = variable(4, 'C'))
-        self.assertAlmostEqual(rho.value, 883.3922771627963)
+        self.assertAlmostEqual(rho.value, expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
+        expectedWbt = HumidAir().with_state(
+            InputHumidAir.altitude(300), InputHumidAir.temperature(30),
+            InputHumidAir.relative_humidity(50)).wet_bulb_temperature
         wbt = prop('wet_bulb_temperature', 'air', altitude = variable(300, 'm'), t = variable(30, 'C'), rh = variable(50, '%'))
-        self.assertAlmostEqual(wbt.value, 21.917569033181564)
+        self.assertAlmostEqual(wbt.value, expectedWbt)
         self.assertEqual(wbt.unit, 'C')
     
     
@@ -367,42 +375,44 @@ class test(unittest.TestCase):
         self.assertAlmostEqual(mu.value[1], 0.13907391053938878)
         self.assertEqual(mu.unit, 'Pa-s')
     
-    @pytest.mark.xfail(reason="expected mixture densities depend on the installed pyfluids/CoolProp version")
     def testInputsMixtures(self):
-        
+        ## look up the expected density directly from CoolProp through pyfluids
+        expectedRho = Mixture([FluidsList.Water, FluidsList.Ethanol], [60, 40]).with_state(
+            Input.pressure(200e3), Input.temperature(4)).density
+
         rho = prop('density', ['water', 'Ethanol'], C = [variable([60, 60], '%'), variable([40,40], '%')], p = variable(200e3, 'Pa'), T = variable(4, 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
         rho = prop('density', ['water', 'Ethanol'], C = [variable(60, '%'), variable(40, '%')], p = variable([200e3, 200e3], 'Pa'), T = variable(4, 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
         rho = prop('density', ['water', 'Ethanol'], C = [variable(60, '%'), variable(40, '%')], p = variable(200e3, 'Pa'), T = variable([4,4], 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
      
         rho = prop('density', ['water', 'Ethanol'], C = [variable([60,60], '%'), variable([40,40], '%')], p = variable([200e3,200e3], 'Pa'), T = variable(4, 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
            
         rho = prop('density', ['water', 'Ethanol'], C = [variable([60,60], '%'), variable([40,40], '%')], p = variable(200e3, 'Pa'), T = variable([4,4], 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
         rho = prop('density', ['water', 'Ethanol'], C = [variable(60, '%'), variable(40, '%')], p = variable([200e3,200e3], 'Pa'), T = variable([4,4], 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
         rho = prop('density', ['water', 'Ethanol'], C = [variable([60,60], '%'), variable([40,40], '%')], p = variable([200e3,200e3], 'Pa'), T = variable([4,4], 'C'))
-        self.assertAlmostEqual(rho.value[0], 883.3922771627963)
-        self.assertAlmostEqual(rho.value[1], 883.3922771627963)
+        self.assertAlmostEqual(rho.value[0], expectedRho)
+        self.assertAlmostEqual(rho.value[1], expectedRho)
         self.assertEqual(rho.unit, 'kg/m3')
         
         
