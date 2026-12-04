@@ -925,29 +925,3 @@ def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nPar
     """Deprecated alias of createNewMultiVariableFitClass, kept for backwards compatibility."""
     warnings.warn("crateNewMultiVariableFitClass is deprecated; use createNewMultiVariableFitClass instead", DeprecationWarning, stacklevel=2)
     return createNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters)
-
-
-if __name__ == "__main__":
-    import matplotlib.pyplot as plt
-    from plotly import graph_objects as go
-    from pyees.singleVariableFit import linFit
-    
-    fig, ax1 = plt.subplots()
-
-    # ax1, ax2 = ax1
-    ax2 = ax1.twinx()
-
-    x = variable([1,2,3], 'L/min', [0.1, 0.2, 0.3])
-    y = variable([4,3,2], 'mbar', [0.2, 0.3, 0.4])
-    z = variable([7,5,4], 'A', [0.7, 0.5, 0.4])
-    f = linFit(x, y)
-    f.scatter(ax1)
-    f.addUnitToLabels(ax1)
-    
-    f = linFit(x, -z)
-    f.scatter(ax2)
-    f.addUnitToLabels(ax2)
-    fig.tight_layout()
-    
-
-    plt.show()

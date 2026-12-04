@@ -568,12 +568,3 @@ class sheet():
             value = arrayVariable(scalarVariables=[value])
         
         self.__dict__[name] = value
-
-if __name__ == "__main__":
-
-
-    s = sheet()
-
-    s.b = variable([1,2,3], 'L/min', [1,2,3])
-
-    fileFromSheets(s, "test.txt", prettyUnit=True)

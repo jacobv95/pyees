@@ -330,15 +330,3 @@ def _propScalar(property, fluid, concentration = None, **state):
             concentration.convert(originalConcentrationUnit)
     
     return var
-
-
-if __name__ == "__main__":
-    
-    cp = prop('specific_heat', 'air', rh = variable(60, '%'), p = variable( 101325, 'Pa'), T = variable(20, 'C'))
-    print(cp)
-    humid_air = HumidAir().with_state(
-        InputHumidAir.pressure(101325),
-        InputHumidAir.temperature(20),
-        InputHumidAir.relative_humidity(60),
-    )   
-    print(humid_air.specific_heat)
