@@ -1,10 +1,11 @@
 import os
 import unittest
+
 import numpy as np
 
+from pyees.prop import prop
 from pyees.solve import solve
 from pyees.variable import variable
-from pyees.prop import prop
 
 dataDir = os.path.join(os.path.dirname(__file__), 'data')
     
@@ -670,8 +671,8 @@ class test(unittest.TestCase):
 
     def testBadlyFormulatedSetOfEquations(self):
             
-        from pyees.sheet import sheetsFromFile
         from pyees.prop import prop
+        from pyees.sheet import sheetsFromFile
 
         data = sheetsFromFile(os.path.join(dataDir, 'solveData.xlsx'), dataRange = "A-AG", uncertRange = "AH-BN")
         

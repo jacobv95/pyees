@@ -3,12 +3,15 @@ import os
 
 baseDir = os.path.dirname(os.path.abspath(__file__))
 import matplotlib.pyplot as plt
+
 colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
 import numpy as np
-from pyees.variable import variable
-from pyees.sheet import sheetsFromFile, fileFromSheets
+
 from pyees.fit import *
 from pyees.prop import prop
+from pyees.sheet import fileFromSheets, sheetsFromFile
+from pyees.variable import variable
+
 
 ## class to define a test of a cooler
 class TestOfCooler:

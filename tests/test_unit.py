@@ -1,5 +1,6 @@
 import unittest
-from pyees.unit import unit, addNewUnit
+
+from pyees.unit import addNewUnit, unit
 from pyees.variable import variable
 
 

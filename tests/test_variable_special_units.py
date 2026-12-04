@@ -1,7 +1,8 @@
 import unittest
-import numpy as np
-from pyees.variable import variable, logarithmic
 
+import numpy as np
+
+from pyees.variable import logarithmic, variable
 
 
 class test(unittest.TestCase):

@@ -1,8 +1,8 @@
 import numpy as np
-from pyees.variable import variable
+
 from pyees.prop import prop
 from pyees.solve import solve
-
+from pyees.variable import variable
 
 
 def computeAirFlow(n_nozzle, d_nozzle, dp_nozzle, p_atm, T_5, T_6, P_s5, P_s6, rh_5, rh_6, C_initial = 1.00):

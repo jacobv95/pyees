@@ -1,10 +1,22 @@
 # import the necessary modules
-from .variable import variable, logarithmic
-from .fit import dummyFit, polFit, linFit, expFit, powFit, logisticFit, createNewFitClass, crateNewFitClass, multiVariableLinFit, createNewMultiVariableFitClass, crateNewMultiVariableFitClass
-from .sheet import sheetsFromFile, fileFromSheets, sheet
+from .fit import (
+    crateNewFitClass,
+    crateNewMultiVariableFitClass,
+    createNewFitClass,
+    createNewMultiVariableFitClass,
+    dummyFit,
+    expFit,
+    linFit,
+    logisticFit,
+    multiVariableLinFit,
+    polFit,
+    powFit,
+)
 from .prop import prop
+from .sheet import fileFromSheets, sheet, sheetsFromFile
 from .solve import solve
 from .unit import addNewUnit
+from .variable import logarithmic, variable
 
 __all__ = [
     "variable", "logarithmic",

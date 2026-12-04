@@ -1,7 +1,9 @@
 import os
 import unittest
+
 import numpy as np
-from pyees.sheet import sheetsFromFile, sheet, fileFromSheets
+
+from pyees.sheet import fileFromSheets, sheet, sheetsFromFile
 from pyees.variable import variable
 
 dataDir = os.path.join(os.path.dirname(__file__), 'data')
@@ -391,8 +393,8 @@ class test(unittest.TestCase):
         self.assertTrue("There is no valid data in the data sheet" in str(context.exception))
 
     def testSaveCsv(self):
-        import tempfile
         import csv as csvModule
+        import tempfile
 
         dat = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
         with tempfile.TemporaryDirectory() as outDir:

@@ -1,11 +1,12 @@
 import cProfile
-import pstats
 import io
 import os
+import pstats
+
 pr = cProfile.Profile()
-from pyees.variable import variable
-from pyees.sheet import sheetsFromFile
 from pyees.fit import polFit
+from pyees.sheet import sheetsFromFile
+from pyees.variable import variable
 
 repoRoot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = sheetsFromFile(os.path.join(repoRoot, "tests", "data", "profileFitData.xls"), "A-G")

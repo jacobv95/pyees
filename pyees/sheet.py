@@ -1,13 +1,14 @@
-from typing import Any, List
-import numpy as np
-from python_calamine import CalamineWorkbook
-import openpyxl
+import csv
 import os.path
 import re
 import string
-import csv
-from .variable import variable, scalarVariable, arrayVariable, unit
+from typing import Any, List
 
+import numpy as np
+import openpyxl
+from python_calamine import CalamineWorkbook
+
+from .variable import arrayVariable, scalarVariable, unit, variable
 
 
 def fileFromSheets(sheets, fileName: str, sheetNames: str | List[str] | None = None, showUncert: bool = True, prettyUnit: bool = False):
@@ -418,6 +419,7 @@ class _sheetsFromFile():
                     data[i] = [np.nan] * nData  
 
             uncertIsZero = uncertRange is None
+            uncert = []
             if uncertRange is not None:
                 uncert = []
                 for i in uncertRange:

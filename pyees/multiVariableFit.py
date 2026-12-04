@@ -1,17 +1,15 @@
-import numpy as np
-from odrpack import odr_fit
 import warnings
-import matplotlib.axes as axes
-from matplotlib.patches import Ellipse
-import plotly.graph_objects as go
 from typing import List
+
+import matplotlib.axes as axes
+import numpy as np
+import plotly.graph_objects as go
 import scipy.stats
-from .variable import variable, arrayVariable, scalarVariable
+from matplotlib.patches import Ellipse
+from odrpack import odr_fit
 
-
-
-
-from .singleVariableFit import _fit, splitPlotlyKeywordArguments, _checkPlotUnits
+from .singleVariableFit import _checkPlotUnits, _fit, splitPlotlyKeywordArguments
+from .variable import arrayVariable, scalarVariable, variable
 
 
 class _multi_variable_fit(_fit):

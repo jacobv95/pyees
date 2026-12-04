@@ -1,7 +1,9 @@
 
-import numpy as np
 import warnings
 from copy import deepcopy
+
+import numpy as np
+
 from .unit import unit
 
 
@@ -106,6 +108,7 @@ class scalarVariable():
             digitsValue = 0
 
         # uncertainty
+        nDecimals = 0
         if digitsUncert > 0:
             uncert = f'{uncert:.{1}g}'
         else:
@@ -344,8 +347,8 @@ class scalarVariable():
         # if self._unitObject has the same keys, as the output unit
         # then self does not have to be scaled to the SI unit system in order for the unit to be raised to the power
         hasToBeScaledToSI = self._unitObject.unitDict.keys() != outputUnit.unitDict.keys()
+        selfUnit = self.unit
         if hasToBeScaledToSI:
-            selfUnit = self.unit
             self.convert(self._unitObject.unitStrSI)
 
         # dertermine the value
@@ -880,6 +883,7 @@ class arrayVariable(scalarVariable):
             digitsValue = 0
 
         # uncertainty
+        nDecimals = 0
         if digitsUncert > 0:
             uncert = f'{uncert:.{1}g}'
         else:

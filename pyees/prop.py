@@ -1,5 +1,7 @@
-from pyfluids import Fluid, FluidsList, Input, HumidAir, InputHumidAir, Mixture
-from .variable import variable, arrayVariable
+from pyfluids import Fluid, FluidsList, HumidAir, Input, InputHumidAir, Mixture
+
+from .variable import arrayVariable, variable
+
 dx = 0.000001
 
 
@@ -280,6 +282,7 @@ def _propScalar(property, fluid, concentration = None, **state):
     
     
     listOfNonInputs = []
+    originalConcentrationUnit = None
     if concentration is not None:
         if isinstance(concentration, list):
             originalConcentrationUnit = []

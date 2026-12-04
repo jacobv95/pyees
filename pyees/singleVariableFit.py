@@ -1,16 +1,16 @@
-import numpy as np
-from odrpack import odr_fit
-from scipy.optimize import fsolve
 import string
 import warnings
+from typing import List
+
 import matplotlib.axes as axes
 import matplotlib.patches as patches
+import numpy as np
 import plotly.graph_objects as go
-from typing import List
 import scipy.stats
-from .variable import variable, arrayVariable, scalarVariable
+from odrpack import odr_fit
+from scipy.optimize import fsolve
 
-
+from .variable import arrayVariable, scalarVariable, variable
 
 
 def splitPlotlyKeywordArguments(fig, kwargs):

@@ -1,8 +1,9 @@
 import unittest
-import numpy as np
-import matplotlib.pyplot as plt
 
-from pyees.fit import linFit, powFit, polFit, expFit, logisticFit, variable, createNewFitClass, multiVariableLinFit, createNewMultiVariableFitClass
+import matplotlib.pyplot as plt
+import numpy as np
+
+from pyees.fit import createNewFitClass, createNewMultiVariableFitClass, expFit, linFit, logisticFit, multiVariableLinFit, polFit, powFit, variable
 
 showPlots = False
 
@@ -484,9 +485,9 @@ class test(unittest.TestCase):
         self.assertAlmostEqual(f3.coefficients[0].value, f2.coefficients[0].value)
 
     def testMultiVariableFitUnitCheck(self):
+        import matplotlib.pyplot as plt
         import plotly.graph_objects as go
         from plotly.subplots import make_subplots
-        import matplotlib.pyplot as plt
 
         x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
         x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])

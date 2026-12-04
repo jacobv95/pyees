@@ -1,24 +1,24 @@
 # Aggregator module kept so that `from pyees.fit import ...` keeps working
 # after the fitting code was split into singleVariableFit and multiVariableFit.
-from .variable import variable, arrayVariable, scalarVariable  # noqa: F401
-from .singleVariableFit import (  # noqa: F401
-    splitPlotlyKeywordArguments,
-    _fit,
-    dummyFit,
-    expFit,
-    powFit,
-    linFit,
-    polFit,
-    logisticFit,
-    createNewFitClass,
-    crateNewFitClass,
-)
 from .multiVariableFit import (  # noqa: F401
     _multi_variable_fit,
-    multiVariableLinFit,
-    createNewMultiVariableFitClass,
     crateNewMultiVariableFitClass,
+    createNewMultiVariableFitClass,
+    multiVariableLinFit,
 )
+from .singleVariableFit import (  # noqa: F401
+    _fit,
+    crateNewFitClass,
+    createNewFitClass,
+    dummyFit,
+    expFit,
+    linFit,
+    logisticFit,
+    polFit,
+    powFit,
+    splitPlotlyKeywordArguments,
+)
+from .variable import arrayVariable, scalarVariable, variable  # noqa: F401
 
 ## deprecated snake_case aliases kept for backwards compatibility
 _deprecatedNames = {

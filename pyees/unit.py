@@ -1,8 +1,21 @@
 from fractions import Fraction
+
 from .unitDefinitions import (
-    _unitConversion, _neperConversion, _bellConversion, _octaveConversion,
-    _baseUnit, _knownUnitsDict, _knownPrefixes, _knownUnits, _knownCharacters,
-    _unitPrefixCombinations, _logrithmicUnits, _temperature, hyphen, slash, integers,
+    _baseUnit,
+    _bellConversion,
+    _knownCharacters,
+    _knownPrefixes,
+    _knownUnits,
+    _knownUnitsDict,
+    _logrithmicUnits,
+    _neperConversion,
+    _octaveConversion,
+    _temperature,
+    _unitConversion,
+    _unitPrefixCombinations,
+    hyphen,
+    integers,
+    slash,
 )
 
 
@@ -15,6 +28,7 @@ def _checkForAmbiguityInTheUnits():
 
                 # The unit was not found. This must be because the unit has a prefix
                 found = False
+                prefix = p = ''
 
                 for p in _knownPrefixes:
                     if p != unit[0:len(p)]:
@@ -873,6 +887,7 @@ class unit():
 
         # The unit was not found. This must be because the unit has a prefix
         found = False
+        prefix = p = ''
 
         for p in _knownPrefixes:
             if p != unit[0:len(p)]:

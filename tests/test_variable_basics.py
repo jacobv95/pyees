@@ -1,8 +1,9 @@
 import unittest
-import numpy as np
-from pyees.variable import variable
-from pyees.unit import unit
 
+import numpy as np
+
+from pyees.unit import unit
+from pyees.variable import variable
 
 
 class test(unittest.TestCase):

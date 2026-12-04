@@ -1,9 +1,10 @@
-import unittest
 import math
-import numpy as np
-from pyees.variable import variable, logarithmic
-from pyees.unit import unit
+import unittest
 
+import numpy as np
+
+from pyees.unit import unit
+from pyees.variable import logarithmic, variable
 
 
 class test(unittest.TestCase):

@@ -1,8 +1,11 @@
-from scipy.optimize import minimize
-import numpy as np
 import warnings
 from copy import deepcopy
-from .variable import variable, scalarVariable, arrayVariable
+
+import numpy as np
+from scipy.optimize import minimize
+
+from .variable import arrayVariable, scalarVariable, variable
+
 
 class _solve:
     

@@ -1,8 +1,8 @@
 import os
 import unittest
-import openpyxl
-from pyfluids import Fluid, FluidsList, Input, HumidAir, InputHumidAir, Mixture
 
+import openpyxl
+from pyfluids import Fluid, FluidsList, HumidAir, Input, InputHumidAir, Mixture
 
 from pyees.prop import prop
 from pyees.variable import variable
