@@ -16,6 +16,12 @@ venv/
 .ruff_cache/
 .mypy_cache/
 
+# Coverage output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
 # Profiling output
 profile*.txt
 *.prof
