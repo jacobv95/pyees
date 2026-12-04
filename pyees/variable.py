@@ -1,5 +1,6 @@
 
 import numpy as np
+import warnings
 from copy import deepcopy
 from .unit import unit
 
@@ -88,7 +89,7 @@ class scalarVariable():
         
         self._unitObject = newUnit
 
-    def printUncertanty(self, value, uncert):
+    def printUncertainty(self, value, uncert):
         # function to print number
         if uncert == 0 or uncert is None or np.isnan(uncert):
             return str(value), None
@@ -150,7 +151,7 @@ class scalarVariable():
         if self.uncert != 0:
             uncert = self.uncert
 
-        value, uncert = self.printUncertanty(value, uncert)
+        value, uncert = self.printUncertainty(value, uncert)
         if uncert is None:
             return rf'{value}{space}{unitStr}'
         else:
@@ -215,7 +216,7 @@ class scalarVariable():
         self.covariance[var] = covariance
         var.covariance[self] = covariance
 
-    def _calculateUncertanty(self):
+    def _calculateUncertainty(self):
 
         variance = 0
         for var, (uncertSI, grad) in self.dependsOn.items():
@@ -256,7 +257,7 @@ class scalarVariable():
         var = variable(self.value + other.value, outputUnit)
         var._addDependent(self, 1)
         var._addDependent(other, 1)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         # convert all units back to their original units
         self.convert(selfUnit.unitStr)
@@ -287,7 +288,7 @@ class scalarVariable():
         var = variable(self.value - other.value, outputUnit)
         var._addDependent(self, 1)
         var._addDependent(other, -1)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         # convert all units back to their original units
         self.convert(selfUnit.unitStr)
@@ -313,7 +314,7 @@ class scalarVariable():
         var = variable(val, outputUnit)
         var._addDependent(self, other.value)
         var._addDependent(other, self.value)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
         
         var.__convertToDimensionless()
 
@@ -368,7 +369,7 @@ class scalarVariable():
         var = variable(val, outputUnit)
         var._addDependent(self, gradSelf)
         var._addDependent(other, gradOther)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         # converte self back if it was converted to the SI unit system
         if hasToBeScaledToSI:
@@ -395,7 +396,7 @@ class scalarVariable():
         var = variable(val, outputUnit)
         var._addDependent(self, 1 / other.value)
         var._addDependent(other, -self.value / (other.value**2))
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         var.__convertToDimensionless()
 
@@ -411,7 +412,7 @@ class scalarVariable():
         var = variable(val, outputUnit)
         var._addDependent(self, -other.value / (self.value**2))
         var._addDependent(other, 1 / (self.value))
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         if var._unitObject.unitDictSI == {'1': {'': 1}} and var._unitObject.unitDict != {'1': {'': 1}}:
             var.convert('1')
@@ -432,7 +433,7 @@ class scalarVariable():
 
         var = variable(val, '1')
         var._addDependent(self, 1 / self.value)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -444,7 +445,7 @@ class scalarVariable():
 
         var = variable(val, '1')
         var._addDependent(self, 1 / (self.value * np.log10(self.value)))
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -466,7 +467,7 @@ class scalarVariable():
     
         var = variable(val, '1')
         var._addDependent(self, grad)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -482,7 +483,7 @@ class scalarVariable():
     
         var = variable(val, '1')
         var._addDependent(self, grad)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -498,7 +499,7 @@ class scalarVariable():
         
         var = variable(val, '1')
         var._addDependent(self, grad)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -673,8 +674,16 @@ class scalarVariable():
     def __hash__(self):
         return id(self)
 
+    ## deprecated aliases kept for backwards compatibility
+    def printUncertanty(self, value, uncert):
+        warnings.warn("printUncertanty is deprecated; use printUncertainty instead", DeprecationWarning, stacklevel=2)
+        return self.printUncertainty(value, uncert)
 
     def getUncertantyContributors(self):
+        warnings.warn("getUncertantyContributors is deprecated; use getUncertaintyContributors instead", DeprecationWarning, stacklevel=2)
+        return self.getUncertaintyContributors()
+
+    def getUncertaintyContributors(self):
         
         origin = []
         significance = []
@@ -778,9 +787,9 @@ class arrayVariable(scalarVariable):
         self.__checkUnitOfScalarVariables()
         return scalarVariable.__neg__(self)
 
-    def _calculateUncertanty(self):
+    def _calculateUncertainty(self):
         for elem in self.scalarVariables:
-            elem._calculateUncertanty()
+            elem._calculateUncertainty()
 
     def addCovariance(self, var, grad: np.ndarray, unitStr: str):
         for elem, varElem, gradElem in zip(self.scalarVariables, var, grad):
@@ -856,7 +865,7 @@ class arrayVariable(scalarVariable):
         else:
             self.scalarVariables.append(elem)
 
-    def printUncertanty(self, value, uncert):
+    def printUncertainty(self, value, uncert):
         # function to print number
         if uncert == 0 or uncert is None or np.isnan(uncert):
             return str(value), 0
@@ -912,7 +921,7 @@ class arrayVariable(scalarVariable):
         valStr = []
         uncStr = []
         for v, u in zip(self.value, self.uncert):
-            v, u = self.printUncertanty(v, u)
+            v, u = self.printUncertainty(v, u)
             valStr.append(v)
             uncStr.append(u)
 
@@ -1017,7 +1026,7 @@ class arrayVariable(scalarVariable):
         n = len(self)
         for elem in self:
             var._addDependent(elem, 1/n)
-        var._calculateUncertanty()
+        var._calculateUncertainty()
 
         return var
 
@@ -1052,10 +1061,10 @@ class arrayVariable(scalarVariable):
     def pop(self, index=-1):
         self.scalarVariables.pop(index)
 
-    def getUncertantyContributors(self):
+    def getUncertaintyContributors(self):
         out = []
         for elem in self:
-            out.append(elem.getUncertantyContributors())
+            out.append(elem.getUncertaintyContributors())
         return out
 
 def variable(value, unit='', uncert=None):

@@ -233,6 +233,19 @@ class _multi_variable_fit(_fit):
     def _checkUnitsInPlane(self, ax, index, **kwargs):
         _checkPlotUnits(ax, self.xUnit[index], self.yUnit, kwargs)
 
+    ## deprecated aliases kept for backwards compatibility
+    def plotUncertantyInPlane(self, *args, **kwargs):
+        warnings.warn("plotUncertantyInPlane is deprecated; use plotUncertaintyInPlane instead", DeprecationWarning, stacklevel=2)
+        return self.plotUncertaintyInPlane(*args, **kwargs)
+
+    def plotUncertantyOfInputsInPlane(self, *args, **kwargs):
+        warnings.warn("plotUncertantyOfInputsInPlane is deprecated; use plotUncertaintyOfInputsInPlane instead", DeprecationWarning, stacklevel=2)
+        return self.plotUncertaintyOfInputsInPlane(*args, **kwargs)
+
+    def plotUncertanty3D(self, *args, **kwargs):
+        warnings.warn("plotUncertanty3D is deprecated; use plotUncertainty3D instead", DeprecationWarning, stacklevel=2)
+        return self.plotUncertainty3D(*args, **kwargs)
+
 
     def scatterInPlane(self, ax, index, showUncert=True, **kwargs):
         self._checkUnitsInPlane(ax, index, **kwargs)
@@ -345,7 +358,7 @@ class _multi_variable_fit(_fit):
         else:
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
-    def plotUncertantyInPlane(self, ax, index, x = None, **kwargs):
+    def plotUncertaintyInPlane(self, ax, index, x = None, **kwargs):
         self._checkUnitsInPlane(ax, index, **kwargs)
         if x is None:
             x = []
@@ -613,7 +626,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
 
-    def plotUncertantyOfInputsInPlane(self, ax, index, n = 100, **kwargs):
+    def plotUncertaintyOfInputsInPlane(self, ax, index, n = 100, **kwargs):
                 
             xUncert = np.interp(np.linspace(0, len(self.xUncert[index])-1, n), range(len(self.xUncert[index])), self.xUncert[index])
             yUncert = np.interp(np.linspace(0, len(self.yUncert)-1, n), range(len(self.yUncert)), self.yUncert)
@@ -682,7 +695,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
            
 
-    def plotUncertanty3D(self, ax, x=None, n=100, **kwargs):
+    def plotUncertainty3D(self, ax, x=None, n=100, **kwargs):
         
         self._checkUnits3D(ax, **kwargs)
         if (len(self.xVal) != 2):

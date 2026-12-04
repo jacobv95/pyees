@@ -34,16 +34,16 @@ class _solve:
                     for xii in xi:
                         xii.dependsOn = {}
                         xii.covariance = {}
-                        xii._calculateUncertanty()
+                        xii._calculateUncertainty()
                 self.solve()
-                self.solveUncertanty()
+                self.solveUncertainty()
                 for i in range(self.nVariables):
                     out[i].append(deepcopy(self.x[i]))
             self.x = out
             self.formatOutput()
         else:
             self.solve()
-            self.solveUncertanty()
+            self.solveUncertainty()
             self.formatOutput()
             
     def isInputListOrArrayVariable(self):    
@@ -318,7 +318,7 @@ class _solve:
 
         if callable(self.bounds): self.keepVariablesFeasible()
 
-    def solveUncertanty(self):
+    def solveUncertainty(self):
         
         ## loop over all equations and create a list of the residuals
         residuals, J = [], np.zeros([self.nVariables,self.nVariables])
@@ -358,7 +358,7 @@ class _solve:
         ## calculate the uncertanty of all variables
         for xi in self.x:
             for xii in xi:
-                xii._calculateUncertanty()
+                xii._calculateUncertainty()
         
     def formatOutput(self):
         if self.isArrayVariable or (self.nVariables == 1 and not self.isVariableList): self.x = self.x[0]

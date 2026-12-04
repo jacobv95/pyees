@@ -319,7 +319,7 @@ def _propScalar(property, fluid, concentration = None, **state):
     vars, grads = differentials(fluid, property, concentration, vars)
     for v, g in zip(vars, grads):
         var._addDependent(v,g)
-    var._calculateUncertanty()
+    var._calculateUncertainty()
     
     for i, (key, value) in enumerate(state.items()): value.convert(originalUnits[i])
     if concentration is not None:

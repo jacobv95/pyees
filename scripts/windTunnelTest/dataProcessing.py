@@ -172,7 +172,7 @@ for test in tests:
         f = pow_fit(dat.flow_liq / variable(1, dat.flow_liq.unit), dat.scp_liq)
         f.plot(ax, label = lab, color = color)
         f.plot(axScpLiq, label = f'Cooler {test.number} {lab}', color = color)
-        f.plotUncertanty(ax, label = None, color = color)
+        f.plotUncertainty(ax, label = None, color = color)
         
         f = dummy_fit(dat.flow_liq, dat.scp_liq)
         f.scatter(ax, label = None, color = color)
@@ -268,7 +268,7 @@ for test in tests:
         f = pow_fit(dat.flow_air / variable(1, dat.flow_air.unit), dat.scp_liq)
         f.plot(ax, label = lab, color = color)
         f.plot(axScpAir, label = f'Cooler {test.number} {lab}', color = color)
-        f.plotUncertanty(ax, label = None, color = color)
+        f.plotUncertainty(ax, label = None, color = color)
         
         
         f = dummy_fit(dat.flow_air, dat.scp_liq)

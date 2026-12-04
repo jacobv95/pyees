@@ -117,10 +117,10 @@ print(a)
 
 ## significant contributors
 
-The significant contributors to the uncertainty of a variable 'c' can be found using the getUncertantyContributors() method
+The significant contributors to the uncertainty of a variable 'c' can be found using the getUncertaintyContributors() method
 
 ```
-variables, significance = variable.getUncertantyContributors()
+variables, significance = variable.getUncertaintyContributors()
 ```
 
  - significance is an array variable which contains the significance of the elements in the output 'variables'.
@@ -137,7 +137,7 @@ s_i = \frac{\left(\frac{\partial c}{\partial x_i}\sigma_{x_j}\right)^2}{\sum\lim
 a = variable(23, 'L/min', 5.7)
 b = variable(11, 'mbar', 1.1)
 c = a * b
-variables, significance = c.getUncertantyContributors()
+variables, significance = c.getUncertaintyContributors()
 
 print(variables)
 >> [[23 +/- 6 [L/min]], [11 +/- 1 [mbar]]]
@@ -152,7 +152,7 @@ a = variable(23, 'L/min', 5.7)
 b = variable(11, 'mbar', 1.1)
 a.addCovariance(b, -0.02, 'mbar-L/min')
 c = a * b
-variables, significance = c.getUncertantyContributors()
+variables, significance = c.getUncertaintyContributors()
 
 print(variables)
 >> [[23 +/- 6 [L/min]], [11 +/- 1 [mbar]], [23 +/- 6 [L/min], 11 +/- 1 [mbar]]]

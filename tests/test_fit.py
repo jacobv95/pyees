@@ -543,6 +543,21 @@ class test(unittest.TestCase):
             g.addUnitToLabels3D(fig)
         self.assertIn('is not the same as the y unit', str(context.exception))
 
+    def testDeprecatedUncertaintyAliases(self):
+        x = variable([1,2,3], 'm', [0.1, 0.2, 0.3])
+        y = variable([2,4,6], 'C', [0.2, 0.4, 0.6])
+        f = lin_fit(x, y)
+
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots()
+        with self.assertWarns(DeprecationWarning):
+            f.plotUncertanty(ax)
+        with self.assertWarns(DeprecationWarning):
+            f.plotUncertantyOfInputs(ax)
+        with self.assertWarns(DeprecationWarning):
+            f.scatterUncertatyAsEllipses(ax)
+        plt.close(fig)
+
     def testMonteCarloPolFit(self):   
         from odrpack import odr_fit
         def func(B,x):
@@ -652,7 +667,7 @@ class test(unittest.TestCase):
         if showPlots:
             f.scatter(ax, color = 'green', label = None)
             f.plot(ax, color = 'r', label='Pyees')
-            f.plotUncertanty(ax, color = 'r', linestyle = 'dashed')
+            f.plotUncertainty(ax, color = 'r', linestyle = 'dashed')
             ax.legend()
             fig.tight_layout()
             plt.show()
@@ -671,11 +686,11 @@ class test(unittest.TestCase):
         f.scatter(ax)
         f.plot(ax)
         f.plotData(ax)
-        f.plotUncertanty(ax)
+        f.plotUncertainty(ax)
         f.scatterResiduals(ax)
         f.scatterNormalizedResiduals(ax)
-        f.plotUncertantyOfInputs(ax)
-        f.scatterUncertatyAsEllipses(ax)
+        f.plotUncertaintyOfInputs(ax)
+        f.scatterUncertaintyAsEllipses(ax)
         f.plotResiduals(ax, color = 'black', linestyle = 'dashed')
         ax.set_xlabel('Time')
         ax.set_ylabel('Volume')
@@ -703,9 +718,9 @@ class test(unittest.TestCase):
         self.assertEqual(len(fig.data), 2)
         self.assertEqual(fig.data[1].mode, 'lines')
 
-        for plotMethod in [f.plotData, f.plotUncertanty, f.scatterResiduals,
-                           f.scatterNormalizedResiduals, f.plotUncertantyOfInputs,
-                           f.scatterUncertatyAsEllipses, f.plotResiduals]:
+        for plotMethod in [f.plotData, f.plotUncertainty, f.scatterResiduals,
+                           f.scatterNormalizedResiduals, f.plotUncertaintyOfInputs,
+                           f.scatterUncertaintyAsEllipses, f.plotResiduals]:
             nTraces = len(fig.data)
             plotMethod(fig)
             self.assertGreater(len(fig.data), nTraces)
@@ -729,13 +744,13 @@ class test(unittest.TestCase):
         self.assertEqual(fig.data[0].yaxis, 'y2')
         f.plot(fig, row = 2, col = 1)
         f.plotData(fig, row = 2, col = 1),
-        f.plotUncertanty(fig, row = 2, col = 1)
+        f.plotUncertainty(fig, row = 2, col = 1)
         f.scatterResiduals(fig, row = 1, col = 1)
         self.assertEqual(fig.data[-1].xaxis, 'x')
         self.assertEqual(fig.data[-1].yaxis, 'y')
         f.scatterNormalizedResiduals(fig, row = 1, col = 1)
-        f.plotUncertantyOfInputs(fig, row = 2, col = 1)
-        f.scatterUncertatyAsEllipses(fig, row = 2, col = 1)
+        f.plotUncertaintyOfInputs(fig, row = 2, col = 1)
+        f.scatterUncertaintyAsEllipses(fig, row = 2, col = 1)
         fig.get_subplot(col = 1, row = 2).xaxis.title = "Time"
         fig.get_subplot(col = 1, row = 2).yaxis.title = "Volume"
         f.addUnitToLabels(fig, col = 1, row = 2)

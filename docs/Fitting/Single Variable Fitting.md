@@ -91,7 +91,7 @@ Returns:
 The fit class has a function to plot the uncertainty bands of the regression
 
 ```
-fit.plotUncertanty(ax, x: variable = None, **kwargs) -> List[matplotlib.lines.Line2D] | None
+fit.plotUncertainty(ax, x: variable = None, **kwargs) -> List[matplotlib.lines.Line2D] | None
 ```
 
 Parameters:
@@ -142,7 +142,7 @@ Returns:
 The fit class has a function to plot the uncertainty area of the inputs. The uncertainty of each input are represented as an ellipse under the hood. The ellipses are combined using tangents. From this a matplotlib.pathces.Polygon is created and plottet to the axes.
 
 ```
-fit.plotUncertantyOfInputs(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, n = 100: int, **kwargs) -> matplotlib.patches.Polygon | None
+fit.plotUncertaintyOfInputs(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, n = 100: int, **kwargs) -> matplotlib.patches.Polygon | None
 ```
 
 Parameters:
@@ -157,7 +157,7 @@ Returns:
 The fit class has a function to plot the uncertainty area of the inputs. The uncertainty of each input are represented as an ellipse which is plotted as a matplotlib.lines.Line2D.
 
 ```
-fit.scatterUncertatyAsEllipses(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, n = 100: int, **kwargs) -> List[matplotlib.lines.Line2D] | None
+fit.scatterUncertaintyAsEllipses(ax: matplotlib.axes.Axes | plotly.graph_objects.Figure, n = 100: int, **kwargs) -> List[matplotlib.lines.Line2D] | None
 ```
 
 Parameters:

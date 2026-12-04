@@ -252,6 +252,19 @@ class _fit():
 
     def _checkUnits(self, ax, **kwargs):
         _checkPlotUnits(ax, self.xUnit, self.yUnit, kwargs)
+
+    ## deprecated aliases kept for backwards compatibility
+    def plotUncertanty(self, *args, **kwargs):
+        warnings.warn("plotUncertanty is deprecated; use plotUncertainty instead", DeprecationWarning, stacklevel=2)
+        return self.plotUncertainty(*args, **kwargs)
+
+    def plotUncertantyOfInputs(self, *args, **kwargs):
+        warnings.warn("plotUncertantyOfInputs is deprecated; use plotUncertaintyOfInputs instead", DeprecationWarning, stacklevel=2)
+        return self.plotUncertaintyOfInputs(*args, **kwargs)
+
+    def scatterUncertatyAsEllipses(self, *args, **kwargs):
+        warnings.warn("scatterUncertatyAsEllipses is deprecated; use scatterUncertaintyAsEllipses instead", DeprecationWarning, stacklevel=2)
+        return self.scatterUncertaintyAsEllipses(*args, **kwargs)
         
 
     def scatter(self, ax, showUncert=True, **kwargs):
@@ -404,7 +417,7 @@ class _fit():
         else:
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
       
-    def plotUncertanty(self, ax, x = None, **kwargs):
+    def plotUncertainty(self, ax, x = None, **kwargs):
         self._checkUnits(ax, **kwargs)
         if x is None:
             x = variable(np.linspace(np.min(self.xVal), np.max(self.xVal), 100), self.xUnit)
@@ -539,7 +552,7 @@ class _fit():
         else:
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
-    def plotUncertantyOfInputs(self, ax, n = 100, **kwargs):
+    def plotUncertaintyOfInputs(self, ax, n = 100, **kwargs):
         ## TODO support inputs with zero uncertanty in the x or the y direction
         self._checkUnits(ax, **kwargs)
         class Ellipse:
@@ -892,7 +905,7 @@ class _fit():
         else:
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
 
-    def scatterUncertatyAsEllipses(self, ax, n = 100, **kwargs):
+    def scatterUncertaintyAsEllipses(self, ax, n = 100, **kwargs):
             
         class Ellipse:
             def __init__(self, x, y, w, h):

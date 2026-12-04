@@ -482,7 +482,7 @@ class test(unittest.TestCase):
         a = variable(23, 'L/min', 2.3)
         b = variable(11, 'mbar', 1.1)
         c = a * b
-        vars, sigs = c.getUncertantyContributors()
+        vars, sigs = c.getUncertaintyContributors()
         self.assertTrue([a] in vars)
         self.assertTrue([b] in vars)
         self.assertAlmostEqual(sigs[vars.index([a])].value, (11 * 2.3)**2 / ((11 * 2.3)**2 + (23 * 1.1)**2) * 100 )
@@ -493,7 +493,7 @@ class test(unittest.TestCase):
         b = variable(11, 'mbar', 1.1)
         c = a * b
         c.convert('Pa-m3/s')
-        vars, sigs = c.getUncertantyContributors()
+        vars, sigs = c.getUncertaintyContributors()
         self.assertTrue([a] in vars)
         self.assertTrue([b] in vars)
         scale = 100 / 1000 * 60
@@ -506,7 +506,7 @@ class test(unittest.TestCase):
         c = a * b
         c.convert('Pa-m3/s')
         scale = 100 / 1000 * 60
-        vars, sigs = c.getUncertantyContributors()
+        vars, sigs = c.getUncertaintyContributors()
         self.assertTrue([a] in vars)
         self.assertTrue([b] in vars)
         self.assertTrue([a,b] in vars)
@@ -519,13 +519,24 @@ class test(unittest.TestCase):
         b = variable(11, 'C', 1.1)
         a.addCovariance(b,  -0.02, 'C2')
         c = a - b
-        vars, sigs = c.getUncertantyContributors()
+        vars, sigs = c.getUncertaintyContributors()
         self.assertTrue([a] in vars)
         self.assertTrue([b] in vars)
         self.assertTrue([a,b] in vars)
         self.assertAlmostEqual(sigs[vars.index([a])].value, (1 * 2.3 * scale)**2 / ((1 * 2.3 * scale)**2 + (1 * 1.1 * scale)**2 + 2 * 1 * 1 * 0.02 * scale**2) * 100 )
         self.assertAlmostEqual(sigs[vars.index([b])].value, (1 * 1.1 * scale)**2 / ((1 * 2.3 * scale)**2 + (1 * 1.1 * scale)**2 + 2 * 1 * 1 * 0.02 * scale**2) * 100 )
         self.assertAlmostEqual(sigs[vars.index([a,b])].value, (2 * 1 * 1 * 0.02 * scale**2) / ((1 * 2.3 * scale)**2 + (1 * 1.1 * scale)**2 + 2 * 1 * 1 * 0.02 * scale**2) * 100 )
+
+    def testDeprecatedUncertaintyAliases(self):
+        a = variable(23, 'L/min', 2.3)
+        b = variable(11, 'mbar', 1.1)
+        c = a * b
+        with self.assertWarns(DeprecationWarning):
+            vars1, sigs1 = c.getUncertantyContributors()
+        vars2, sigs2 = c.getUncertaintyContributors()
+        self.assertEqual(vars1, vars2)
+        with self.assertWarns(DeprecationWarning):
+            self.assertEqual(c.printUncertanty(1.23, 0.1), c.printUncertainty(1.23, 0.1))
 
     def testCompare(self):
         a = variable(1, 'm')
