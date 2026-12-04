@@ -1,5 +1,5 @@
 import numpy as np
-import scipy.odr as odr
+from odrpack import odr_fit
 import warnings
 import matplotlib.axes as axes
 from matplotlib.patches import Ellipse
@@ -98,14 +98,16 @@ class _multi_variable_fit(_fit):
         self.xVal = np.array(self.xVal)
         self._sx = np.array(self._sx)
         self._sy = np.array(self._sy)
-        fix = 1 * self.xVal
 
-        # create the regression
+        # create the regression. x values without uncertainty are held fixed
         np.seterr('ignore')
-        data = odr.RealData(self.xVal, self.yVal, sx = self._sx, sy=self._sy, fix=fix)
-
-        regression = odr.ODR(data, odr.Model(self._func), beta0=self.p0)
-        regression = regression.run()            
+        regression = odr_fit(
+            lambda x, beta: self._func(beta, x),
+            self.xVal, np.asarray(self.yVal), self.p0,
+            weight_x = 1 / self._sx**2,
+            weight_y = 1 / self._sy**2,
+            fix_x = (np.array(self.xUncert) == 0),
+        )
 
 
         

@@ -20,6 +20,7 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy",
     "scipy",
+    "odrpack",
     "matplotlib",
     "plotly",
     "pyfluids",

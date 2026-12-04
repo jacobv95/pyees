@@ -1,5 +1,5 @@
 import numpy as np
-import scipy.odr as odr
+from odrpack import odr_fit
 from scipy.optimize import fsolve
 import string
 import warnings
@@ -58,7 +58,7 @@ class _fit():
         indexesNotToUse = []
         for i in range(len(self.xVal)):
             if np.isnan(self.xVal[i]):
-                indexesNotToUse.apd(i)
+                indexesNotToUse.append(i)
                 continue
             if np.isnan(self.xUncert[i]):
                 indexesNotToUse.append(i)
@@ -92,9 +92,12 @@ class _fit():
 
         # create the regression
         np.seterr('ignore')
-        data = odr.RealData(self.xVal, self.yVal, sx=self._sx, sy=self._sy)
-        regression = odr.ODR(data, odr.Model(self._func), beta0=self.p0)
-        regression = regression.run()       
+        regression = odr_fit(
+            lambda x, beta: self._func(beta, x),
+            np.asarray(self.xVal), np.asarray(self.yVal), self.p0,
+            weight_x = 1 / np.asarray(self._sx)**2,
+            weight_y = 1 / np.asarray(self._sy)**2,
+        )
         
         ## determine p values
         self.pValues = []

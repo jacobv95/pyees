@@ -465,6 +465,24 @@ class test(unittest.TestCase):
         with self.assertWarns(DeprecationWarning):
             crateNewMultiVariableFitClass(func, funcName, getVariableUnitsFunc, 1)
 
+    def testNanValuesAreFiltered(self):
+        ## nan values in x or y are filtered out before the regression
+        x = variable([1, 2, np.nan, 3, 4], 'm')
+        y = variable([2, 4, 100, 6, 8], 'C')
+        f1 = lin_fit(x, y)
+
+        x = variable([1, 2, 3, 4], 'm')
+        y = variable([2, 4, 6, 8], 'C')
+        f2 = lin_fit(x, y)
+
+        self.assertAlmostEqual(f1.coefficients[0].value, f2.coefficients[0].value)
+        self.assertAlmostEqual(f1.coefficients[1].value, f2.coefficients[1].value)
+
+        y = variable([2, 4, np.nan, 6, 8], 'C')
+        x = variable([1, 2, 100, 3, 4], 'm')
+        f3 = lin_fit(x, y)
+        self.assertAlmostEqual(f3.coefficients[0].value, f2.coefficients[0].value)
+
     def testMonteCarloPolFit(self):   
         import scipy.odr as odr     
         def func(B,x):
