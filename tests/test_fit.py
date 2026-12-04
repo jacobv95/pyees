@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 import matplotlib.pyplot as plt
 
-from fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, _fit, crateNewFitClass, multi_variable_lin_fit, crateNewMultiVariableFitClass
+from pyees.fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, _fit, crateNewFitClass, multi_variable_lin_fit, crateNewMultiVariableFitClass
 
 showPlots = False
 
@@ -225,7 +225,7 @@ class test(unittest.TestCase):
         F.predict(x)
 
     def testMultiVariableFit(self):
-        from prop import prop
+        from pyees.prop import prop
 
         ## determine the inputs for the regression
         temperature = variable([-20, -10, 0, 10, 20, 30, 40, 50, 60], 'C')
@@ -272,7 +272,7 @@ class test(unittest.TestCase):
 
 
     def testCreateNewMultiVariableFit(self):
-        from prop import prop
+        from pyees.prop import prop
 
         ## determine the inputs for the regression
         temperature = variable([-20, -10, 0, 10, 20, 30, 40, 50, 60], 'C')

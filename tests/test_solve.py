@@ -1,9 +1,12 @@
+import os
 import unittest
 import numpy as np
 
-from solve import solve
-from variable import variable
-from prop import prop
+from pyees.solve import solve
+from pyees.variable import variable
+from pyees.prop import prop
+
+dataDir = os.path.join(os.path.dirname(__file__), 'data')
     
 tol = 1e-5
 solveTol = 1e-12
@@ -667,10 +670,10 @@ class test(unittest.TestCase):
 
     def testBadlyFormulatedSetOfEquations(self):
             
-        from sheet import sheetsFromFile
-        from prop import prop
+        from pyees.sheet import sheetsFromFile
+        from pyees.prop import prop
 
-        data = sheetsFromFile("testData/solveData.xlsx", dataRange = "A-AG", uncertRange = "AH-BN")
+        data = sheetsFromFile(os.path.join(dataDir, 'solveData.xlsx'), dataRange = "A-AG", uncertRange = "AH-BN")
         
         
         ## override the relative desity the sensor was not connected during this test

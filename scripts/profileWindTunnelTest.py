@@ -1,11 +1,14 @@
 import cProfile
 import pstats
 import io
+import os
+import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "windTunnelTest"))
 
 pr = cProfile.Profile()
 pr.enable()
-import testData.windTunnelTest.dataProcessing
+import dataProcessing  # noqa: F401
 pr.disable()
 
 

@@ -7,10 +7,7 @@ import os.path
 import re
 import string
 import csv
-try:
-    from variable import variable, scalarVariable, arrayVariable, unit
-except ImportError:
-    from pyees.variable import variable, scalarVariable, arrayVariable, unit
+from .variable import variable, scalarVariable, arrayVariable, unit
 
 
 

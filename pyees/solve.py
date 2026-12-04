@@ -2,10 +2,7 @@ from scipy.optimize import minimize
 import numpy as np
 import warnings
 from copy import deepcopy
-try:
-    from variable import variable, scalarVariable, arrayVariable
-except ImportError:
-    from pyees.variable import variable, scalarVariable, arrayVariable
+from .variable import variable, scalarVariable, arrayVariable
 
 class _solve:
     

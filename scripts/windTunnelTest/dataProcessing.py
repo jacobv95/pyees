@@ -1,12 +1,15 @@
 
-from testData.windTunnelTest.computeAirFlow import computeAirFlow
+import os
+from computeAirFlow import computeAirFlow
+
+baseDir = os.path.dirname(os.path.abspath(__file__))
 import matplotlib.pyplot as plt
 colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
 import numpy as np
-from variable import variable
-from sheet import sheetsFromFile, fileFromSheets
-from fit import *
-from prop import prop
+from pyees.variable import variable
+from pyees.sheet import sheetsFromFile, fileFromSheets
+from pyees.fit import *
+from pyees.prop import prop
 
 ## class to define a test of a cooler
 class TestOfCooler:
@@ -37,10 +40,10 @@ for test in tests:
     ## append the datafiles and include the number of nozzles used
     for i, (dataFile, nNozzle) in enumerate(zip(test.dataFiles, test.nNozzles)):
         if i == 0:
-            data = sheetsFromFile(f"testData/windTunnelTest/{test.number}/{dataFile}", dataRange = "A-L", uncertRange = "M-X")
+            data = sheetsFromFile(os.path.join(baseDir, f'{test.number}/{dataFile}'), dataRange = "A-L", uncertRange = "M-X")
             data.nNozzles = variable([nNozzle] * len(data))
         else:
-            dat = sheetsFromFile(f"testData/windTunnelTest/{test.number}/{dataFile}", dataRange = "A-L", uncertRange = "M-X")
+            dat = sheetsFromFile(os.path.join(baseDir, f'{test.number}/{dataFile}'), dataRange = "A-L", uncertRange = "M-X")
             dat.nNozzles = variable([nNozzle] * len(dat))
             data.append(dat)
     
@@ -131,7 +134,7 @@ for test in tests:
     f.addUnitToLabels(ax)
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/Performance liquid flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/Performance liquid flow.png'))
 
 
 
@@ -149,7 +152,7 @@ for test in tests:
     f.addUnitToLabels(ax)
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/Performance ratio liquid flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/Performance ratio liquid flow.png'))
 
 
 
@@ -181,7 +184,7 @@ for test in tests:
 
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/specific performance liquid flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/specific performance liquid flow.png'))
 
 
 
@@ -227,7 +230,7 @@ for test in tests:
     f.addUnitToLabels(ax)
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/Performance air flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/Performance air flow.png'))
 
 
 
@@ -245,7 +248,7 @@ for test in tests:
     f.addUnitToLabels(ax)
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/Performance ratio air flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/Performance ratio air flow.png'))
 
 
 
@@ -278,27 +281,27 @@ for test in tests:
 
     ax.legend()
     fig.tight_layout()
-    fig.savefig(f'testData/windTunnelTest/{test.number}/specific performance air flow.png')
+    fig.savefig(os.path.join(baseDir, f'{test.number}/specific performance air flow.png'))
 
 
 
 
 
     # save calculations
-    fileFromSheets(data, f'testData/windTunnelTest/{test.number}/calculatedValues.xlsx')
+    fileFromSheets(data, os.path.join(baseDir, f'{test.number}/calculatedValues.xlsx'))
     for meas in data:
         for elem in meas:
             elem._uncert = 0
-    fileFromSheets(data, f'testData/windTunnelTest/{test.number}/calculatedValuesWithoutUncertanty.xlsx')
+    fileFromSheets(data, os.path.join(baseDir, f'{test.number}/calculatedValuesWithoutUncertanty.xlsx'))
 
 
 
 
 axScpLiq.legend()
 figScpLiq.tight_layout()
-figScpLiq.savefig(f'testData/windTunnelTest/specific performance liquid flow.png')
+figScpLiq.savefig(os.path.join(baseDir, f'specific performance liquid flow.png'))
 
 axScpAir.legend()
 figScpAir.tight_layout()
-figScpAir.savefig(f'testData/windTunnelTest/specific performance air flow.png')
+figScpAir.savefig(os.path.join(baseDir, f'specific performance air flow.png'))
 

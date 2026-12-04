@@ -1,8 +1,8 @@
 import unittest
 import math
 import numpy as np
-from variable import variable, logarithmic
-from unit import unit
+from pyees.variable import variable, logarithmic
+from pyees.unit import unit
 
 
 

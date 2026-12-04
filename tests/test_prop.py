@@ -1,9 +1,12 @@
+import os
 import unittest
 import openpyxl
 
 
-from prop import prop
-from variable import variable
+from pyees.prop import prop
+from pyees.variable import variable
+
+dataDir = os.path.join(os.path.dirname(__file__), 'data')
 
 class test(unittest.TestCase):
 
@@ -13,7 +16,7 @@ class test(unittest.TestCase):
 
     def testWaterAndMEG(self):
         
-        eesData = openpyxl.load_workbook('testData/testPropData.xlsx').active        
+        eesData = openpyxl.load_workbook(os.path.join(dataDir, 'testPropData.xlsx')).active        
         def compareVariableAndEESData(var, row, col):
             data = eesData.cell(row+1, col+1).value
             index = data.index('±')

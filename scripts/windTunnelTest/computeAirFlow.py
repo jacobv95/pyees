@@ -1,7 +1,7 @@
 import numpy as np
-from variable import variable
-from prop import prop
-from solve import solve
+from pyees.variable import variable
+from pyees.prop import prop
+from pyees.solve import solve
 
 
 

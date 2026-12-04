@@ -1,6 +1,6 @@
 import unittest
-from unit import unit, addNewUnit
-from variable import variable
+from pyees.unit import unit, addNewUnit
+from pyees.variable import variable
 
 
 class test(unittest.TestCase):

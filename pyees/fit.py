@@ -9,10 +9,7 @@ from matplotlib.patches import Ellipse
 import plotly.graph_objects as go
 from typing import List
 import scipy.stats
-try:
-    from variable import variable, arrayVariable, scalarVariable
-except ImportError:
-    from pyees.variable import variable, arrayVariable, scalarVariable
+from .variable import variable, arrayVariable, scalarVariable
 
 
 

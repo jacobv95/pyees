@@ -1,7 +1,10 @@
+import os
 import unittest
 import numpy as np
-from sheet import sheetsFromFile, sheet, fileFromSheets
-from variable import variable
+from pyees.sheet import sheetsFromFile, sheet, fileFromSheets
+from pyees.variable import variable
+
+dataDir = os.path.join(os.path.dirname(__file__), 'data')
 
 
 class test(unittest.TestCase):
@@ -21,7 +24,7 @@ class test(unittest.TestCase):
 
     def testReadFileTypes(self):
         # xlsx file
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, [0, 0, 0, 0, 0])
@@ -30,7 +33,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(dat.B.uncert, [0, 0, 0, 0, 0])
 
         # xls file
-        dat = sheetsFromFile('testData/data1.xls', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xls'), 'A-B')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, [0, 0, 0, 0, 0])
@@ -40,12 +43,12 @@ class test(unittest.TestCase):
 
         # csv file
         with self.assertRaises(Exception) as context:
-            dat = sheetsFromFile('testData/data1.Csv', 'A-B')
+            dat = sheetsFromFile(os.path.join(dataDir, 'data1.Csv'), 'A-B')
         self.assertTrue("The file extension is not supported. The supported extension are ['.xls', '.xlsx']" in str(context.exception))
 
     def testUncertMatrixVscovarianceMatrix(self):
-        dat1 = sheetsFromFile('testData/data2.xlsx', 'A-B', 'C-D')
-        dat2 = sheetsFromFile('testData/data2.xlsx', 'A-B', 'G-H')
+        dat1 = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
+        dat2 = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'G-H')
         c1 = dat1.A * dat1.B
         c2 = dat2.A * dat2.B
         np.testing.assert_array_equal(c1.value, c2.value)
@@ -53,7 +56,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(c1.uncert, c2.uncert)
                 
     def testReadUncertanty(self):        
-        dat = sheetsFromFile('testData/data3.xlsx', 'A-B', 'C-D')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data3.xlsx'), 'A-B', 'C-D')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'm')
         np.testing.assert_array_equal(dat.A.uncert, [0.05, 0.1, 0.15, 0.2, 0.25])
@@ -61,7 +64,7 @@ class test(unittest.TestCase):
         self.assertEqual(str(dat.B.unit), 'mA')
         np.testing.assert_array_equal(dat.B.uncert, [0.5, 0.6, 0.7, 0.8, 0.9])
 
-        dat = sheetsFromFile('testData/data4.xlsx', 'A-B', 'C-D')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B', 'C-D')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, np.sqrt([0.05, 0.1, 0.15, 0.2, 0.25]))
@@ -72,10 +75,10 @@ class test(unittest.TestCase):
         np.testing.assert_almost_equal([elemB.covariance[elemA] for elemA, elemB in zip(dat.A, dat.B)], np.array([0.025, 0.06, 0.105, 0.16, 0.225])/1000 / 60 / 1000)
 
         with self.assertRaises(Exception) as context:
-            sheetsFromFile('testData/data6.xlsx', 'A-B', 'C-D')
+            sheetsFromFile(os.path.join(dataDir, 'data6.xlsx'), 'A-B', 'C-D')
         self.assertTrue("The covariances has to be symmetric" in str(context.exception))
 
-        dat = sheetsFromFile('testData/data5.xlsx', dataRange="B-C", uncertRange="H-I")
+        dat = sheetsFromFile(os.path.join(dataDir, 'data5.xlsx'), dataRange="B-C", uncertRange="H-I")
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, np.sqrt([0.05, 0.1, 0.15, 0.2, 0.25]))
@@ -85,7 +88,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(dat.C.uncert, np.sqrt([0.5, 0.6, 0.7, 0.8, 0.9]))
         np.testing.assert_almost_equal([elemC.covariance[elemA] for elemA, elemC in zip(dat.A, dat.C)], np.array([0.025, 0.06, 0.105, 0.16, 0.225])/1000 / 60 / 1000)
         
-        dat = sheetsFromFile('testData/data5.xlsx', dataRange="B-C", uncertRange="K-L")
+        dat = sheetsFromFile(os.path.join(dataDir, 'data5.xlsx'), dataRange="B-C", uncertRange="K-L")
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, [0.05, 0.1, 0.15, 0.2, 0.25])
@@ -99,8 +102,8 @@ class test(unittest.TestCase):
         
 
     def testAppend(self):
-        dat1 = sheetsFromFile('testData/data1.xlsx', 'A-B')
-        dat2 = sheetsFromFile('testData/data2.xlsx', 'A-B')
+        dat1 = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
+        dat2 = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B')
         dat1.append(dat2)
         np.testing.assert_array_equal(dat1.A.value, [1, 2, 3, 4, 5, 1, 2, 3, 4, 5])
         self.assertEqual(str(dat1.A.unit), 'L/min')
@@ -109,21 +112,21 @@ class test(unittest.TestCase):
         self.assertEqual(str(dat1.B.unit), 'mA')
         np.testing.assert_array_equal(dat1.B.uncert, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
-        dat4 = sheetsFromFile('testData/data4.xlsx', 'A-B')
-        dat5 = sheetsFromFile('testData/data5.xlsx', 'B-C')
+        dat4 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B')
+        dat5 = sheetsFromFile(os.path.join(dataDir, 'data5.xlsx'), 'B-C')
     
         with self.assertRaises(Exception) as context:
             dat4.append(dat5)
         self.assertTrue("You can only append sheets with the excact same measurements. The names did not match" in str(context.exception))
 
-        dat3 = sheetsFromFile('testData/data3.xlsx', 'A-B')
-        dat4 = sheetsFromFile('testData/data4.xlsx', 'A-B')
+        dat3 = sheetsFromFile(os.path.join(dataDir, 'data3.xlsx'), 'A-B')
+        dat4 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B')
         with self.assertRaises(Exception) as context:
             dat3.append(dat4)
         self.assertTrue("You can not set an element of [1.0, 2.0, 3.0, 4.0, 5.0] [m] with [1.0, 2.0, 3.0, 4.0, 5.0] [L/min] as they do not have the same unit" in str(context.exception))
 
-        dat2 = sheetsFromFile('testData/data2.xlsx', 'A-B', 'C-D')
-        dat4 = sheetsFromFile('testData/data4.xlsx', 'A-B', 'C-D')
+        dat2 = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
+        dat4 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B', 'C-D')
         dat2.append(dat4)
         np.testing.assert_array_equal(dat2.A.value, [1, 2, 3, 4, 5, 1, 2, 3, 4, 5])
         self.assertEqual(str(dat2.A.unit), 'L/min')
@@ -138,8 +141,8 @@ class test(unittest.TestCase):
                 self.assertAlmostEqual(elemB.covariance[elemA], cov[i])
                 
             
-        dat2 = sheetsFromFile('testData/data2.xlsx', 'A-B', 'C-D')
-        dat4 = sheetsFromFile('testData/data4.xlsx', 'A-B', 'C-D')
+        dat2 = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
+        dat4 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B', 'C-D')
         dat4.append(dat2)
         np.testing.assert_array_equal(dat4.A.value, [1, 2, 3, 4, 5, 1, 2, 3, 4, 5])
         self.assertEqual(str(dat4.A.unit), 'L/min')
@@ -153,8 +156,8 @@ class test(unittest.TestCase):
                 self.assertAlmostEqual(elemA.covariance[elemB], cov[i])
                 self.assertAlmostEqual(elemB.covariance[elemA], cov[i])
        
-        dat4_1 = sheetsFromFile('testData/data4.xlsx', 'A-B', 'C-D')
-        dat4_2 = sheetsFromFile('testData/data4.xlsx', 'A-B', 'C-D')
+        dat4_1 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B', 'C-D')
+        dat4_2 = sheetsFromFile(os.path.join(dataDir, 'data4.xlsx'), 'A-B', 'C-D')
         dat4_1.append(dat4_2)
         np.testing.assert_array_equal(dat4_1.A.value, [1, 2, 3, 4, 5, 1, 2, 3, 4, 5])
         self.assertEqual(str(dat4_1.A.unit), 'L/min')
@@ -166,8 +169,8 @@ class test(unittest.TestCase):
         np.testing.assert_almost_equal([elemB.covariance[elemA] for elemA, elemB in zip(dat4_1.A, dat4_1.B)], np.array([0.025, 0.06, 0.105, 0.16, 0.225, 0.025, 0.06, 0.105, 0.16, 0.225]) / 1000 / 60 / 6000)
 
 
-        dat1 = sheetsFromFile("testData/data11.xlsx", "A-B")
-        dat2 = sheetsFromFile("testData/data11.xlsx", "A-B")
+        dat1 = sheetsFromFile(os.path.join(dataDir, 'data11.xlsx'), "A-B")
+        dat2 = sheetsFromFile(os.path.join(dataDir, 'data11.xlsx'), "A-B")
         dat1.append(dat2)
         np.testing.assert_array_equal(dat1.A.value, [1,1])
         self.assertEqual(dat1.A.unit, 'm')
@@ -197,7 +200,7 @@ class test(unittest.TestCase):
 
 
     def testIndex(self):
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
         np.testing.assert_array_equal(dat.A.uncert, [0, 0, 0, 0, 0])
@@ -215,7 +218,7 @@ class test(unittest.TestCase):
 
     def testIterable(self):
         # xlsx file
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         for i, meas in enumerate(dat):
             if i == 0:
                 np.testing.assert_array_equal(meas.value, [1, 2, 3, 4, 5])
@@ -227,13 +230,13 @@ class test(unittest.TestCase):
                 np.testing.assert_array_equal(meas.uncert, [0, 0, 0, 0, 0])
 
     def testNontypeInput(self):
-        dat = sheetsFromFile("testData/data7.xlsx", "A-F")
+        dat = sheetsFromFile(os.path.join(dataDir, 'data7.xlsx'), "A-F")
         for sheet in dat:
             for elem in sheet:
                 self.assertEqual(elem.unit, '1')
 
     def testsSheets(self):
-        sheet = sheetsFromFile('testData/data8.xlsx', "A-B", sheets=0)
+        sheet = sheetsFromFile(os.path.join(dataDir, 'data8.xlsx'), "A-B", sheets=0)
         self.assertTrue(hasattr(sheet, 'A'))
         self.assertTrue(hasattr(sheet, 'B'))
         np.testing.assert_array_equal(sheet.A.value, [1,2,3])
@@ -241,7 +244,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(sheet.B.value, [4,5,6])
         self.assertEqual(sheet.B.unit, 's')
         
-        sheet = sheetsFromFile('testData/data8.xlsx', "A-C", sheets=1)
+        sheet = sheetsFromFile(os.path.join(dataDir, 'data8.xlsx'), "A-C", sheets=1)
         self.assertTrue(hasattr(sheet, 'C'))
         self.assertTrue(hasattr(sheet, 'D'))
         self.assertTrue(hasattr(sheet, 'E'))
@@ -252,7 +255,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(sheet.E.value, [15,16,17,18,15,16,17,18])
         self.assertEqual(sheet.E.unit, 'C')
         
-        sheets = sheetsFromFile('testData/data8.xlsx', "A-B", sheets=[0,1])
+        sheets = sheetsFromFile(os.path.join(dataDir, 'data8.xlsx'), "A-B", sheets=[0,1])
         self.assertTrue(hasattr(sheets[0], 'A'))
         self.assertTrue(hasattr(sheets[0], 'B'))
         np.testing.assert_array_equal(sheets[0].A.value, [1,2,3])
@@ -267,7 +270,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(sheets[1].D.value, [11,12,13,14,11,12,13,14])
         self.assertEqual(sheets[1].D.unit, 'L')
         
-        sheets = sheetsFromFile('testData/data8.xlsx', ["A-B", "A-C"], sheets=[0,1])
+        sheets = sheetsFromFile(os.path.join(dataDir, 'data8.xlsx'), ["A-B", "A-C"], sheets=[0,1])
         self.assertTrue(hasattr(sheets[0], 'A'))
         self.assertTrue(hasattr(sheets[0], 'B'))
         np.testing.assert_array_equal(sheets[0].A.value, [1,2,3])
@@ -286,7 +289,7 @@ class test(unittest.TestCase):
         
         
         
-        sheets = sheetsFromFile('testData/data8.xlsx', dataRange=["A-B", "A-C"], uncertRange=["E-F","E-G"], sheets=[0,1])
+        sheets = sheetsFromFile(os.path.join(dataDir, 'data8.xlsx'), dataRange=["A-B", "A-C"], uncertRange=["E-F","E-G"], sheets=[0,1])
         self.assertTrue(hasattr(sheets[0], 'A'))
         self.assertTrue(hasattr(sheets[0], 'B'))
         np.testing.assert_array_equal(sheets[0].A.value, [1,2,3])
@@ -308,18 +311,18 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(sheets[1].E.uncert, np.array([15,16,17,18,15,16,17,18])/100)
         self.assertEqual(sheets[1].E.unit, 'C')
         
-        sheetsFromFile("testData/data12.xls", "D-CF", sheets=0)
-        sheetsFromFile("testData/data12.xlsx", "D-CF", sheets=0)
+        sheetsFromFile(os.path.join(dataDir, 'data12.xls'), "D-CF", sheets=0)
+        sheetsFromFile(os.path.join(dataDir, 'data12.xlsx'), "D-CF", sheets=0)
         
     def testLen(self):
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         self.assertEqual(len(dat), 5)
 
         dat = dat[0:3]
         self.assertEqual(len(dat), 3)
 
     def testConvert(self):
-        dat1 = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat1 = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         np.testing.assert_array_equal(dat1.A.value, [1, 2, 3, 4, 5])
         self.assertEqual(str(dat1.A.unit), 'L/min')
         np.testing.assert_array_equal(dat1.A.uncert, [0, 0, 0, 0, 0])
@@ -335,7 +338,7 @@ class test(unittest.TestCase):
         
     def pop(self):
 
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         dat.pop(0)
         np.testing.assert_array_equal(dat.A.value, [2, 3, 4, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
@@ -344,7 +347,7 @@ class test(unittest.TestCase):
         self.assertEqual(str(dat.B.unit), 'mA')
         np.testing.assert_array_equal(dat.B.uncert, [0, 0, 0, 0])
         
-        dat = sheetsFromFile('testData/data1.xlsx', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data1.xlsx'), 'A-B')
         dat.pop(3)
         np.testing.assert_array_equal(dat.A.value, [1, 2, 3, 5])
         self.assertEqual(str(dat.A.unit), 'L/min')
@@ -362,7 +365,7 @@ class test(unittest.TestCase):
         np.testing.assert_array_equal(dat.B.uncert, [0, 0, 0])
         
     def testReadNAN(self):
-        dat = sheetsFromFile('testData/data9.xls', 'A-B')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data9.xls'), 'A-B')
         np.testing.assert_equal(dat.A.value, [np.nan, 1])
         self.assertEqual(dat.A.unit, '1')
         np.testing.assert_equal(dat.A.uncert, [0, 0])
@@ -370,7 +373,7 @@ class test(unittest.TestCase):
         self.assertEqual(dat.B.unit, '1')
         np.testing.assert_equal(dat.B.uncert, [0, 0])
         
-        dat = sheetsFromFile('testData/data10.xlsx', 'A-C')
+        dat = sheetsFromFile(os.path.join(dataDir, 'data10.xlsx'), 'A-C')
         np.testing.assert_equal(dat.A.value, [np.nan])
         self.assertEqual(dat.A.unit, '1')
         np.testing.assert_equal(dat.A.uncert, [0])
@@ -384,17 +387,19 @@ class test(unittest.TestCase):
         np.testing.assert_equal(dat.C.uncert, [0])
         
         with self.assertRaises(Exception) as context:
-            dat = sheetsFromFile('testData/data10.xlsx', 'A-B')
+            dat = sheetsFromFile(os.path.join(dataDir, 'data10.xlsx'), 'A-B')
         self.assertTrue("There is no valid data in the data sheet" in str(context.exception))
 
     def testSaveSheet(self):
 
+        import tempfile
 
-        dat = sheetsFromFile('testData/data2.xlsx', 'A-B', 'C-D')
-        fileFromSheets(dat, "testData/data2_output.xlsx", "Test Sheet Name")
-        fileFromSheets(dat, "testData/data2_output.xls", "Test Sheet Name")
-        fileFromSheets(dat, "testData/data2_output_NoUncert.xlsx", "Test Sheet Name", showUncert = False)
-        fileFromSheets(dat, "testData/data2_output_NoUncert.xls", "Test Sheet Name", showUncert = False)
+        dat = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
+        with tempfile.TemporaryDirectory() as outDir:
+            fileFromSheets(dat, os.path.join(outDir, "data2_output.xlsx"), "Test Sheet Name")
+            fileFromSheets(dat, os.path.join(outDir, "data2_output.xls"), "Test Sheet Name")
+            fileFromSheets(dat, os.path.join(outDir, "data2_output_NoUncert.xlsx"), "Test Sheet Name", showUncert = False)
+            fileFromSheets(dat, os.path.join(outDir, "data2_output_NoUncert.xls"), "Test Sheet Name", showUncert = False)
         
         
         
