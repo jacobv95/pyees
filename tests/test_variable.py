@@ -1060,7 +1060,6 @@ class test(unittest.TestCase):
         self.assertEqual(str(A), f'{str(float(123456789 * 10**(-16)))} [m]')
 
     def testRoot(self):
-        from random import uniform
         A = variable(10, 'L2/min2')
         a = np.sqrt(A)
         self.assertEqual(a.value, np.sqrt(10))

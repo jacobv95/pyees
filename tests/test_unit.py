@@ -298,35 +298,35 @@ class test(unittest.TestCase):
         
         a = unit('(m/s2)2/Hz')
         self.assertEqual(a, unit('m2/s4-Hz'))
-        self.assertEqual(a.unitStrPretty, rf'\frac{{\left( \frac{{m}}{{s^{{2}}}} \right)^{{2}}}}{{Hz}}')
+        self.assertEqual(a.unitStrPretty, r'\frac{\left( \frac{m}{s^{2}} \right)^{2}}{Hz}')
         
         a = unit('(m/s2)1/Hz')
         self.assertEqual(a, unit('m/s2-Hz'))
-        self.assertEqual(a.unitStrPretty, rf'\frac{{\frac{{m}}{{s^{{2}}}}}}{{Hz}}')
+        self.assertEqual(a.unitStrPretty, r'\frac{\frac{m}{s^{2}}}{Hz}')
         
         a = unit('((m-s2)2/(Hz))2')
         self.assertEqual(a, unit('m4-s8/Hz2'))
-        self.assertEqual(a.unitStrPretty, rf'\left( \frac{{\left( m\cdot s^{{2}} \right)^{{2}}}}{{Hz}} \right)^{{2}}')
+        self.assertEqual(a.unitStrPretty, r'\left( \frac{\left( m\cdot s^{2} \right)^{2}}{Hz} \right)^{2}')
         
         a = unit('((m/s2)2/(Hz))2')
         self.assertEqual(a, unit('m4/s8-Hz2'))
-        self.assertEqual(a.unitStrPretty, rf'\left( \frac{{\left( \frac{{m}}{{s^{{2}}}} \right)^{{2}}}}{{Hz}} \right)^{{2}}')
+        self.assertEqual(a.unitStrPretty, r'\left( \frac{\left( \frac{m}{s^{2}} \right)^{2}}{Hz} \right)^{2}')
         
         a = unit('((m-s2)2-(Hz))2')
         self.assertEqual(a, unit('m4-s8-Hz2'))
-        self.assertEqual(a.unitStrPretty, rf'\left( \left( m\cdot s^{{2}} \right)^{{2}} \cdot Hz \right)^{{2}}')
+        self.assertEqual(a.unitStrPretty, r'\left( \left( m\cdot s^{2} \right)^{2} \cdot Hz \right)^{2}')
         
         a = unit('((m/s2)2-(Hz))2')
         self.assertEqual(a, unit('m4-Hz2/s8'))
-        self.assertEqual(a.unitStrPretty, rf'\left( \left( \frac{{m}}{{s^{{2}}}} \right)^{{2}} \cdot Hz \right)^{{2}}')
+        self.assertEqual(a.unitStrPretty, r'\left( \left( \frac{m}{s^{2}} \right)^{2} \cdot Hz \right)^{2}')
         
         a = unit('((m/s2)3-(Hz))2')       
         self.assertEqual(a, unit('m6-Hz2/s12'))
-        self.assertEqual(a.unitStrPretty, rf'\left( \left( \frac{{m}}{{s^{{2}}}} \right)^{{3}} \cdot Hz \right)^{{2}}')
+        self.assertEqual(a.unitStrPretty, r'\left( \left( \frac{m}{s^{2}} \right)^{3} \cdot Hz \right)^{2}')
         
         a = unit('s12')
         self.assertEqual(a, unit('s12'))
-        self.assertEqual(a.unitStrPretty, rf's^{{12}}')
+        self.assertEqual(a.unitStrPretty, r's^{12}')
         
         yUnit = unit('mbar')
         xUnit = unit('L/min')
@@ -337,11 +337,11 @@ class test(unittest.TestCase):
         c = yUnit
         
         self.assertEqual(a, unit('mbar - min2 / L2'))
-        self.assertEqual(a.unitStrPretty, rf'\frac{{mbar}}{{\left( \frac{{L}}{{min}} \right)^{{2}}}}')
+        self.assertEqual(a.unitStrPretty, r'\frac{mbar}{\left( \frac{L}{min} \right)^{2}}')
         self.assertEqual(b, unit('mbar - min / L'))
-        self.assertEqual(b.unitStrPretty, rf'\frac{{mbar}}{{\frac{{L}}{{min}}}}')
+        self.assertEqual(b.unitStrPretty, r'\frac{mbar}{\frac{L}{min}}')
         self.assertEqual(c, unit('mbar'))
-        self.assertEqual(c.unitStrPretty, rf'mbar')
+        self.assertEqual(c.unitStrPretty, r'mbar')
 
         a = unit('%')
         self.assertEqual(str(a), '%')

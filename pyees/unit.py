@@ -352,7 +352,7 @@ def _checkForAmbiguityInTheUnits():
                     if p != unit[0:len(p)]:
                         continue
                     u = unit[len(p):]
-                    if not u in _knownUnits:
+                    if u not in _knownUnits:
                         continue
                     found = True
                     prefix, unit = p, u
@@ -368,7 +368,7 @@ def _checkForAmbiguityInTheUnits():
                         f'The unit ({prefix}) was not found. Therefore it was interpreted as a prefix and a unit. The prefix was identified as "{p}" and the unit was identified as "{unit}". However, the unit "1" cannot have a prefix')
 
                 # look for the unit without the prefix
-                if not unit in _knownUnits:
+                if unit not in _knownUnits:
                     raise ValueError(
                         f'The unit ({prefix}{unit}) was not found. Therefore it was interpreted as a prefix and a unit. However the unit ({unit}) was not found')
                 return unit, prefix
@@ -526,7 +526,7 @@ class unit():
 
     @ staticmethod
     def _splitCompositeUnit(compositeUnit):
-        if not slash in compositeUnit:
+        if slash not in compositeUnit:
             upper = [elem for elem in compositeUnit.split(hyphen) if not elem == '']
             return upper, []
 
@@ -597,7 +597,7 @@ class unit():
         for key in keysToRemove:
             unitDict.pop(key)
 
-        if not ('','1') in unitDict:
+        if ('','1') not in unitDict:
             hasUpper = False
             for exp in unitDict.values():
                 if exp > 0:
@@ -633,7 +633,7 @@ class unit():
             if i > nUpper - 1:
                 e = - e
             key = (p,u)
-            if not key in out:
+            if key not in out:
                 out[key] = e
             else:
                 out[key] += e
@@ -1177,7 +1177,7 @@ class unit():
             if p != unit[0:len(p)]:
                 continue
             u = unit[len(p):]
-            if not u in _knownUnits:
+            if u not in _knownUnits:
                 continue
             found = True
             prefix, unit = p, u
@@ -1193,7 +1193,7 @@ class unit():
                 f'The unit ({prefix}) was not found. Therefore it was interpreted as a prefix and a unit. The prefix was identified as "{p}" and the unit was identified as "{unit}". However, the unit "1" cannot have a prefix')
 
         # look for the unit without the prefix
-        if not unit in _knownUnits:
+        if unit not in _knownUnits:
             raise ValueError(
                 f'The unit ({prefix}{unit}) was not found. Therefore it was interpreted as a prefix and a unit. However the unit ({unit}) was not found')
         return unit, prefix

@@ -160,7 +160,7 @@ class _solve:
 
     def testBounds(self):
         # check the bounds
-        if not self.bounds is None:
+        if self.bounds is not None:
             if callable(self.bounds):
                 ## the bounds are callable
                 
@@ -191,7 +191,7 @@ class _solve:
                         raise ValueError('Each element of the bounds has to have the same length')
                     
                     ## check that the middle element is a part of the variables
-                    if not o[1] in self.x:
+                    if o[1] not in self.x:
                         raise ValueError('The middle element in each bound has to be one of the variable.')
                     
                     ## then covert the upper and lower to the unit of the variable
@@ -314,7 +314,7 @@ class _solve:
         warnings.filterwarnings('default')
 
         if np.isnan(self.out.fun):
-            raise ValueError(f'The solver encountered a NaN value of the minimization function. Try to change the initial value or add boundaries to the variables.')
+            raise ValueError('The solver encountered a NaN value of the minimization function. Try to change the initial value or add boundaries to the variables.')
 
         if callable(self.bounds): self.keepVariablesFeasible()
 

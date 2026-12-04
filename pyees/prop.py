@@ -47,7 +47,7 @@ def differentials(fluid : Fluid, property : str, concentration, parameters):
         
         grads.append((y2-y1) / (dx*i0.value))
     
-    if not concentration is None:
+    if concentration is not None:
     
         if not hasattr(fluid, 'name'):
             
@@ -169,7 +169,7 @@ def prop(property, fluid, C = None, **state):
     ## determine which of the parameters that are arrayVariables
     isArrayVariable = [hasattr(param, '__len__') for param in params]    
     
-    indexesOfArrayVariables = [i for i, elem in enumerate(isArrayVariable) if elem == True]
+    indexesOfArrayVariables = [i for i, elem in enumerate(isArrayVariable) if elem]
     if sum(isArrayVariable) > 0:
         ## make sure, that all arrayVariables have the same length
         n = len(params[indexesOfArrayVariables[0]])
@@ -178,7 +178,7 @@ def prop(property, fluid, C = None, **state):
                 raise ValueError('All parameters has to have the same length')
     
         concentrations = [None for i in range(n)]
-        if not C is None:
+        if C is not None:
             if isinstance(C, list):
                 if hasattr(C[0], '__len__'):
                     n = len(C[0])
@@ -257,7 +257,7 @@ def _propScalar(property, fluid, concentration = None, **state):
     
     
     listOfNonInputs = []
-    if not concentration is None:
+    if concentration is not None:
         if isinstance(concentration, list):
             originalConcentrationUnit = []
             for elem in concentration:
@@ -322,7 +322,7 @@ def _propScalar(property, fluid, concentration = None, **state):
     var._calculateUncertanty()
     
     for i, (key, value) in enumerate(state.items()): value.convert(originalUnits[i])
-    if not concentration is None:
+    if concentration is not None:
         if isinstance(concentration, list):
             for i, elem in enumerate(concentration):
                 elem.convert(originalConcentrationUnit[i])

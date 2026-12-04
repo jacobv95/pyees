@@ -738,11 +738,11 @@ class arrayVariable(scalarVariable):
 
     def __init__(self, value=None, unitStr=None, uncert=None, scalarVariables=None) -> None:
 
-        if not (value is None) and not (scalarVariables is None):
+        if value is not None and scalarVariables is not None:
             raise ValueError(
                 'You cannot supply both values and scalarVariables')
 
-        if not value is None:
+        if value is not None:
 
             # create a unit object
             self._unitObject = unitStr if isinstance(
@@ -851,9 +851,9 @@ class arrayVariable(scalarVariable):
         return np.array([elem.uncert for elem in self.scalarVariables])
 
     def __setitem__(self, i, elem):
-        if (type(elem) != scalarVariable):
+        if (type(elem) != scalarVariable):  # noqa: E721 - subclasses are deliberately rejected
             raise ValueError(
-                f'You can only set an element with a scalar variable')
+                'You can only set an element with a scalar variable')
         if (elem.unit != self.unit):
             raise ValueError(
                 f'You can not set an element of {self} with {elem} as they do not have the same unit')
@@ -934,31 +934,31 @@ class arrayVariable(scalarVariable):
             uncStr.append(u)
 
         if all(self.uncert == 0) or all(elem is None for elem in self.uncert):
-            out = rf''
-            out += rf'['
+            out = r''
+            out += r'['
             for i, elem in enumerate(valStr):
                 out += rf'{elem}'
                 if i != len(valStr) - 1:
-                    out += rf', '
-            out += rf']'
+                    out += r', '
+            out += r']'
             out += rf'{space}{unitStr}'
             return out
         else:
             # find number of significant digits in uncertanty
-            out = rf''
-            out += rf'['
+            out = r''
+            out += r'['
             for i, elem in enumerate(valStr):
                 out += rf'{elem}'
                 if i != len(valStr) - 1:
                     out += r', '
-            out += rf']'
+            out += r']'
             out += rf' {pm} '
-            out += rf'['
+            out += r'['
             for i, elem in enumerate(uncStr):
                 out += rf'{elem}'
                 if i != len(uncStr) - 1:
                     out += r', '
-            out += rf']'
+            out += r']'
             out += rf'{space}{unitStr}'
             return out
 

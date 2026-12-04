@@ -40,3 +40,24 @@ exclude = ["pyees.testData*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+# The doc examples are rewritten against the current API separately.
+extend-exclude = ["docs/examples"]
+
+[tool.ruff.lint]
+# Lenient starting point: pyflakes plus syntax-level pycodestyle errors.
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    "E701", # one-line if statements are part of the existing code style
+    "E731", # lambda assignments are used extensively and intentionally
+    "E741", # ambiguous variable names (l, I) used in existing math-heavy code
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Profiling scripts enable the profiler before importing the profiled code.
+"scripts/*" = ["E402", "F403", "F405"]
+# Some tests only assert that an operation does not raise.
+"tests/*" = ["F841"]

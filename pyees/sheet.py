@@ -14,7 +14,7 @@ from .variable import variable, scalarVariable, arrayVariable, unit
 def fileFromSheets(sheets, fileName, sheetNames = None, showUncert = True, prettyUnit = False):
     if not isinstance(sheets, list):
         sheets = [sheets]
-    if (not sheetNames is None):
+    if (sheetNames is not None):
         if not(isinstance(sheetNames, list)):
             sheetNames = [sheetNames]
     _fileFromSheets(sheets, fileName, sheetNames, showUncert, prettyUnit)
@@ -29,9 +29,9 @@ class _fileFromSheets():
         self.prettyUnit = prettyUnit
 
 
-        if (not sheetNames is None):
+        if (sheetNames is not None):
             if (len(sheetNames) != len(sheets)):
-                raise ValueError(f'The length of the sheet names has to be equal to the length of the sheets')
+                raise ValueError('The length of the sheet names has to be equal to the length of the sheets')
         
         extension = os.path.splitext(fileName)[1]
         supportedExtensions = ['.xls', '.xlsx', '.csv', '.txt']
@@ -54,7 +54,7 @@ class _fileFromSheets():
             def getSheet(index, sheetName):
 
                 name = f'Sheet {index + 1}'
-                if (not sheetName is None):
+                if (sheetName is not None):
                     name = sheetName
 
                 return self.wb.add_sheet(name)
@@ -74,7 +74,7 @@ class _fileFromSheets():
                     worksheet = self.createSheet()
                 else:
                     worksheet = self.wb.active
-                if (not sheetName is None):
+                if (sheetName is not None):
                     worksheet.title = sheetName
                 return worksheet
             
@@ -87,7 +87,7 @@ class _fileFromSheets():
     def saveCsv(self):
         if len(self.sheets) != 1:
             raise ValueError("It is only possible to save a single sheet to a .csv file")
-        if not self.sheetNames is None:
+        if self.sheetNames is not None:
             raise ValueError("It is not possible to assign sheet names to a .csv file")
 
 
@@ -157,7 +157,7 @@ class _fileFromSheets():
         for ii, sheet in enumerate(self.sheets):
             
             sheetName = None
-            if (not self.sheetNames is None):
+            if (self.sheetNames is not None):
                 sheetName = self.sheetNames[ii]
             worksheet = self.getSheet(ii, sheetName)
 
@@ -226,7 +226,7 @@ class _sheetsFromFile():
 
         self.wb = CalamineWorkbook.from_path(xlFile)
         self.sheets = [self.wb.get_sheet_by_name(elem) for elem in self.wb.sheet_names]
-        if not sheets is None:
+        if sheets is not None:
             if not isinstance(sheets, list):
                 sheets = [sheets]
             self.sheets = [elem for i,elem in enumerate(self.sheets) if i in sheets]
@@ -236,7 +236,7 @@ class _sheetsFromFile():
         if len(dataRange) != len(self.sheets):
             raise ValueError('The length of the input "dataRange" has to be equal to the length of the intput "sheets"')
         
-        if not uncertRange is None:
+        if uncertRange is not None:
             if not isinstance(uncertRange, list):
                 uncertRange = [uncertRange] * len(self.sheets)
             if len(uncertRange) != len(self.sheets):
@@ -264,7 +264,7 @@ class _sheetsFromFile():
             if '-' in dataStartCol or '-' in dataEndCol:
                 raise ValueError('The data range can only include a singly hyphen (-)')
 
-            if not uncertRange[i] is None:
+            if uncertRange[i] is not None:
                 if '-' in uncertRange[i]:
                     index = uncertRange[i].find('-')
                     uncertStartCol = uncertRange[i][0:index]
@@ -284,8 +284,8 @@ class _sheetsFromFile():
             uncertStartCol = self.colToIndex(uncertStartCol)
             uncertEndCol = self.colToIndex(uncertEndCol)
                                             
-            self.dataRanges.append(range(dataStartCol, dataEndCol+1) if not dataStartCol is None else None)
-            self.uncertRanges.append(range(uncertStartCol, uncertEndCol+1) if not uncertStartCol is None else None)
+            self.dataRanges.append(range(dataStartCol, dataEndCol+1) if dataStartCol is not None else None)
+            self.uncertRanges.append(range(uncertStartCol, uncertEndCol+1) if uncertStartCol is not None else None)
         
         # read the data
         self.readData()
@@ -315,7 +315,7 @@ class _sheetsFromFile():
             done = False
             while not done:
                 head = head.replace('__', '_')
-                if not '__' in head:
+                if '__' not in head:
                     done = True
                          
             # add "_" to the begining of the name if the first letter is a digit
@@ -356,7 +356,7 @@ class _sheetsFromFile():
             nDataColoumns = len(dataRange)
 
             
-            if not uncertRange is None:
+            if uncertRange is not None:
                 nUncertColoumns = len(uncertRange)
                 if nDataColoumns != nUncertColoumns:
                     raise ValueError('The number of data coloumns does not match the number of uncertanty coloumn')
@@ -400,7 +400,7 @@ class _sheetsFromFile():
                     data[i] = [np.nan] * nData  
 
             uncertIsZero = uncertRange is None
-            if not uncertRange is None:
+            if uncertRange is not None:
                 uncert = []
                 for i in uncertRange:
                     unc = [elem[i] for elem in workbook]

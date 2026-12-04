@@ -264,7 +264,7 @@ class test(unittest.TestCase):
         residual = eq[0] - eq[1]
         self.assertAlmostEqual(residual.value,0)
     
-    def testSolveOneNonelinearEquationWithBounds4(self):
+    def testSolveOneNonelinearEquationWithBounds5(self):
         # tii = variable(50,'')
         tio = variable(30)
         toi = variable(15)

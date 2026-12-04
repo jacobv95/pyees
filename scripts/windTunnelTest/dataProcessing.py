@@ -1,6 +1,5 @@
 
 import os
-from computeAirFlow import computeAirFlow
 
 baseDir = os.path.dirname(os.path.abspath(__file__))
 import matplotlib.pyplot as plt
@@ -299,9 +298,9 @@ for test in tests:
 
 axScpLiq.legend()
 figScpLiq.tight_layout()
-figScpLiq.savefig(os.path.join(baseDir, f'specific performance liquid flow.png'))
+figScpLiq.savefig(os.path.join(baseDir, 'specific performance liquid flow.png'))
 
 axScpAir.legend()
 figScpAir.tight_layout()
-figScpAir.savefig(os.path.join(baseDir, f'specific performance air flow.png'))
+figScpAir.savefig(os.path.join(baseDir, 'specific performance air flow.png'))
 

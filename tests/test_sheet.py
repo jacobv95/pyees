@@ -231,8 +231,8 @@ class test(unittest.TestCase):
 
     def testNontypeInput(self):
         dat = sheetsFromFile(os.path.join(dataDir, 'data7.xlsx'), "A-F")
-        for sheet in dat:
-            for elem in sheet:
+        for sh in dat:
+            for elem in sh:
                 self.assertEqual(elem.unit, '1')
 
     def testsSheets(self):

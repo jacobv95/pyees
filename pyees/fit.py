@@ -18,7 +18,7 @@ def splitPlotlyKeywordArguments(fig, kwargs):
     addTraceKwargs = {}
     if fig._has_subplots():
         
-        if (not 'row' in kwargs or not 'col' in kwargs):
+        if ('row' not in kwargs or 'col' not in kwargs):
             raise ValueError('The figure is a plotly.graph_object.Figure that has subplots. The keyworkd arguments has to include both "row" and "col" ')
         
         addTraceKwargs['row'] = kwargs['row']
@@ -72,7 +72,7 @@ class _fit():
                 continue
         
         if indexesNotToUse:
-            indexesToUse = [i for i in range(len(self.xVal)) if not i in indexesNotToUse]
+            indexesToUse = [i for i in range(len(self.xVal)) if i not in indexesNotToUse]
             self.xVal = self.xVal[indexesToUse]
             self.xUncert = self.xUncert[indexesToUse]
             self.yVal = self.yVal[indexesToUse]
@@ -252,13 +252,13 @@ class _fit():
         np.seterr('warn')
         
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Normalized residuals'
             return ax.errorbar(self.xVal, normRes.value, xerr=self.xUncert, yerr=normRes.uncert, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Normalized residuals'
             ax.add_trace(
                 go.Scatter(
@@ -277,13 +277,13 @@ class _fit():
         self._checkUnits(ax)
         
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Residuals'
             return ax.errorbar(self.xVal, self._residualY.value, xerr=self.xUncert, yerr=self._residualY.uncert, linestyle='', **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Residuals'
             ax.add_trace(
                 go.Scatter(
@@ -301,13 +301,13 @@ class _fit():
     def plotData(self, ax, **kwargs):
         self._checkUnits(ax)
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Data'
             return ax.plot(self.xVal, self.yVal, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Data'
             ax.add_trace(
                 go.Scatter(
@@ -337,14 +337,14 @@ class _fit():
 
 
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot(x, y, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
             
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
                                 
             ax.add_trace(
@@ -401,14 +401,14 @@ class _fit():
         y = self._func(coeffs, x)
         
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot(x, y, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
             
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
                                 
             ax.add_trace(
@@ -709,14 +709,14 @@ class _fit():
 
         for ellipseA in ellipses:
             
-            if not ellipseA.lineIn1 is None:
+            if ellipseA.lineIn1 is not None:
                 xCoordinates1.append(ellipseA.lineIn1[0][0])
                 yCoordinates1.append(ellipseA.lineIn1[0][1])
                 xCoordinates1.append(ellipseA.lineIn1[1][0])
                 yCoordinates1.append(ellipseA.lineIn1[1][1])
                 
             
-            if (not ellipseA.lineIn1 is None) and (not ellipseA.lineOut1 is None):
+            if (ellipseA.lineIn1 is not None) and (ellipseA.lineOut1 is not None):
 
                 xs, ys = getCoordinatesOfEllipseBetweenTangencyPoints(
                     ellipseA.x,
@@ -783,13 +783,13 @@ class _fit():
 
             
         for ellipseA in ellipses:
-            if not ellipseA.lineIn2 is None:
+            if ellipseA.lineIn2 is not None:
                 xCoordinates2.append(ellipseA.lineIn2[0][0])
                 yCoordinates2.append(ellipseA.lineIn2[0][1])
                 xCoordinates2.append(ellipseA.lineIn2[1][0])
                 yCoordinates2.append(ellipseA.lineIn2[1][1])
             
-            if (not ellipseA.lineIn2 is None) and (not ellipseA.lineOut2 is None):
+            if (ellipseA.lineIn2 is not None) and (ellipseA.lineOut2 is not None):
                 
                 xs, ys = getCoordinatesOfEllipseBetweenTangencyPoints(
                         ellipseA.x,
@@ -1106,7 +1106,7 @@ class pol_fit(_fit):
             else:
                 out += fr'+{string.ascii_lowercase[i]}'
             if exponent != 0:
-                out += fr'x'
+                out += r'x'
             if exponent > 1:
                     out += fr'^{exponent}'
        
@@ -1151,7 +1151,7 @@ class logistic_fit(_fit):
         k = self.coefficients[1].__str__(pretty=True)
         x0 = self.coefficients[2].__str__(pretty=True)
 
-        out = fr'$\\frac{{L}}{{1 + e^{{-k\cdot (x-x_0)}}}}'
+        out = r'$\\frac{L}{1 + e^{-k\cdot (x-x_0)}}'
         out += fr'\quad L={L}'
         out += fr'\quad k={k}'
         out += fr'\quad x_0={x0}$'
@@ -1243,7 +1243,7 @@ class _multi_variable_fit(_fit):
          
         
         if indexesNotToUse:
-            indexesToUse = [i for i in range(len(self.yVal)) if not i in indexesNotToUse]
+            indexesToUse = [i for i in range(len(self.yVal)) if i not in indexesNotToUse]
             self.yVal = self.yVal[indexesToUse]
             self.yUncert = self.yUncert[indexesToUse]
             for i in range(len(self.xVal)):
@@ -1430,13 +1430,13 @@ class _multi_variable_fit(_fit):
         np.seterr('warn')
         
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Normalized residuals'
             return ax.errorbar(self.xVal[index], normRes.value, xerr=self.xUncert[index], yerr=normRes.uncert, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Normalized residuals'
             ax.add_trace(
                 go.Scatter(
@@ -1454,13 +1454,13 @@ class _multi_variable_fit(_fit):
     def scatterResidualsInPlane(self, ax, index, **kwargs):
         self._checkUnitsInPlane(ax, index)
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Residuals'
             return ax.errorbar(self.xVal[index], self._residualY.value, xerr=self.xUncert[index], yerr=self._residualY.uncert, linestyle='', **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Residuals'
             ax.add_trace(
                 go.Scatter(
@@ -1478,13 +1478,13 @@ class _multi_variable_fit(_fit):
     def plotDataInPlane(self, ax, index, **kwargs):
         self._checkUnitsInPlane(ax, index)
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = 'Data'
             return ax.plot(self.xVal[index], self.yVal, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = 'Data'
             ax.add_trace(
                 go.Scatter(
@@ -1551,14 +1551,14 @@ class _multi_variable_fit(_fit):
 
 
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot(x, y, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
             
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
                                 
             ax.add_trace(
@@ -1597,14 +1597,14 @@ class _multi_variable_fit(_fit):
         x = x[index].value
         
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot(x, y, **kwargs)
         elif isinstance(ax, go.Figure):
 
             kwargs, addTraceKwargs = splitPlotlyKeywordArguments(ax, kwargs)
             
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
                                 
             ax.add_trace(
@@ -1806,12 +1806,12 @@ class _multi_variable_fit(_fit):
         z = np.array(z)        
 
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot_surface(x, y, z, **kwargs)
         elif isinstance(ax, go.Figure):
 
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
 
             if 'color' in kwargs:
@@ -1877,12 +1877,12 @@ class _multi_variable_fit(_fit):
   
 
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot_surface(x, y, z, **kwargs)
         elif isinstance(ax, go.Figure):
 
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
 
             if 'color' in kwargs:
@@ -1964,12 +1964,12 @@ class _multi_variable_fit(_fit):
 
 
         if isinstance(ax, axes.Axes):
-            if not 'label' in kwargs:
+            if 'label' not in kwargs:
                 kwargs['label'] = self.__str__()
             return ax.plot(x, y, z, **kwargs)
         elif isinstance(ax, go.Figure):
 
-            if not 'name' in kwargs:
+            if 'name' not in kwargs:
                 kwargs['name'] = self.__str__()
 
             if 'color' in kwargs:
@@ -2067,7 +2067,6 @@ def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nPar
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
     from plotly import graph_objects as go
-    from plotly.subplots import make_subplots
     
     fig, ax1 = plt.subplots()
 
