@@ -11,7 +11,22 @@ from .variable import variable, scalarVariable, arrayVariable, unit
 
 
 
-def fileFromSheets(sheets, fileName, sheetNames = None, showUncert = True, prettyUnit = False):
+def fileFromSheets(sheets, fileName: str, sheetNames: str | List[str] | None = None, showUncert: bool = True, prettyUnit: bool = False):
+    """Export one or more sheets to an .xlsx or .xls file.
+
+    Parameters
+    ----------
+    sheets : sheet or list of sheets
+        The sheets to export. One worksheet is created per sheet.
+    fileName : str
+        The name of the file to create, including the extension.
+    sheetNames : str or list of str, optional
+        The names of the worksheets.
+    showUncert : bool, optional
+        Whether to include the uncertainties in the file. Defaults to True.
+    prettyUnit : bool, optional
+        Whether to print the units using unicode superscripts. Defaults to False.
+    """
     if not isinstance(sheets, list):
         sheets = [sheets]
     if (sheetNames is not None):
@@ -206,7 +221,28 @@ class _fileFromSheets():
         
         
 
-def sheetsFromFile(xlFile, dataRange: str | List[str], uncertRange: str | List[str] = None, sheets: int | List[int] = None):
+def sheetsFromFile(xlFile: str, dataRange: str | List[str], uncertRange: str | List[str] = None, sheets: int | List[int] = None):
+    """Read sheets of variables from an .xls or .xlsx file.
+
+    The first row of each column has to contain the variable name and the
+    second row the unit. The remaining rows contain the values.
+
+    Parameters
+    ----------
+    xlFile : str
+        The path to the file to read.
+    dataRange : str or list of str
+        The columns with the data, e.g. 'A-B'. A list gives one range per sheet.
+    uncertRange : str or list of str, optional
+        The columns with the uncertainties of the data.
+    sheets : int or list of int, optional
+        The indexes of the worksheets to read. All sheets are read by default.
+
+    Returns
+    -------
+    A sheet object, or a list of sheet objects if multiple sheets are read.
+    Each variable is accessed as an attribute on the sheet, e.g. dat.A.
+    """
     dat = _sheetsFromFile(xlFile, dataRange, uncertRange, sheets)
     if len(dat.dat) == 1:
         return dat.dat[0]
@@ -490,6 +526,8 @@ class _sheetsFromFile():
 
 
 class sheet():
+    """A collection of variables, typically read from a file with
+    sheetsFromFile. The variables are accessed as attributes."""
     def __init__(self):
         pass
 

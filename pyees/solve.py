@@ -366,7 +366,29 @@ class _solve:
 
 
 def solve(func, x, *args, bounds = None, parametric = None, **kwargs):
+    """Solve a system of n equations with n unknown variables.
 
+    Parameters
+    ----------
+    func : Callable
+        A function of the unknown variables that returns a list of equations,
+        where each equation is a list of two variables: [leftSide, rightSide].
+    x : variable or list of variables
+        Initial guess of the unknown variables. The units of the initial guess
+        define the units of the solution.
+    bounds : optional
+        Bounds of the unknown variables. Either a list of [lower, upper]
+        variables or a callable returning [lower, x, upper].
+    parametric : optional
+        Parametric variables passed through to func.
+    **kwargs
+        Additional keyword arguments passed to scipy.optimize.minimize,
+        e.g. tol.
+
+    Returns
+    -------
+    The solved variables with units and propagated uncertainties.
+    """
     s = _solve(func, x, args, bounds, parametric, kwargs)
     return s.x
     

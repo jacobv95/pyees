@@ -62,7 +62,20 @@ def _checkForAmbiguityInTheUnits():
 
 
 def addNewUnit(newUnit: str, scale: float, existingUnitStr: str, offset: float = 0):
+    """Add a new unit to the unit system.
 
+    Parameters
+    ----------
+    newUnit : str
+        The string representation of the new unit.
+    scale : float
+        The scale from the new unit to the existing unit.
+    existingUnitStr : str
+        The existing unit that the new unit is defined from.
+    offset : float, optional
+        The offset from the new unit to the existing unit. Defaults to 0.
+        The new unit is converted as existing = scale * new + offset.
+    """
     # add the newUnit to the unitPrefix combinations
     _unitPrefixCombinations.append(newUnit)
     for p in _knownPrefixes:
@@ -97,6 +110,8 @@ def addNewUnit(newUnit: str, scale: float, existingUnitStr: str, offset: float =
 
 
 class unit():
+    """The unit of a variable. Parses unit strings such as 'L/min' or 'kg/m3'
+    and handles conversion to and from the SI unit system."""
 
     def __init__(self, unitStr=None, unitDict=None, unitDictSI=None, unitStrSI=None, converterToSI=None, unitStrPretty=None):
        

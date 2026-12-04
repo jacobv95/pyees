@@ -6,6 +6,8 @@ from .unit import unit
 
 
 class logarithmic:
+    """Helper methods to add, subtract and average variables with logarithmic
+    units such as dB, Np and octaves."""
     def __init__(self):
         pass
 
@@ -1067,7 +1069,28 @@ class arrayVariable(scalarVariable):
             out.append(elem.getUncertaintyContributors())
         return out
 
-def variable(value, unit='', uncert=None):
+def variable(value: float | list | np.ndarray, unit: str = '', uncert: float | list | np.ndarray | None = None) -> scalarVariable:
+    """Create a variable with a unit and an uncertainty.
+
+    Arithmetic on variables propagates both units and uncertainties, including
+    covariances between variables.
+
+    Parameters
+    ----------
+    value : float or list or numpy.ndarray
+        The value of the variable. A list or array creates an array variable.
+    unit : str, optional
+        The unit of the variable, e.g. 'm', 'L/min' or 'kg/m3'. Defaults to
+        the unitless unit '1'.
+    uncert : float or list or numpy.ndarray, optional
+        The uncertainty (standard deviation) of the value. Has to have the
+        same shape as the value. Defaults to zero.
+
+    Examples
+    --------
+    >>> a = variable(1.2, 'm', uncert=0.1)
+    >>> b = variable([1, 2, 3], 'L/min', uncert=[0.1, 0.2, 0.3])
+    """
     try:
         if isinstance(value, list):
             if len(value) != 0 and all([isinstance(elem, scalarVariable) for elem in value]):

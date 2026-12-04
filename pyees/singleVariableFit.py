@@ -1215,7 +1215,24 @@ class logisticFit(_fit):
 
 
 
-def createNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+def createNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters: int):
+    """Create a new single variable fit class from a fitting function.
+
+    Parameters
+    ----------
+    func : Callable
+        The fitting function: func(coefficients, x) -> y.
+    funcNameFunc : Callable
+        Returns a string representation of the fit: funcNameFunc(coefficients) -> str.
+    getVariableUnitsFunc : Callable
+        Returns the units of the coefficients: getVariableUnitsFunc(xUnit, yUnit) -> List[str].
+    nParameters : int
+        The number of coefficients of the fitting function.
+
+    Returns
+    -------
+    A fit class that is initialized with the data: newFit(x, y).
+    """
     
     class newFit(_fit):
         

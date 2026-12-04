@@ -854,6 +854,19 @@ class _multi_variable_fit(_fit):
     
 
 class multiVariableLinFit(_multi_variable_fit):
+    """Create a linear fit of multiple independent variables and easily plot the regression.
+
+    Parameters
+    ----------
+    x : list of variables
+        The independent variables.
+    y : variable
+        The dependent variable.
+    p0 : list of floats, optional
+        Initial guess of the fit parameters.
+    useParameters : list of bools, optional
+        Which parameters to include in the fit.
+    """
     
     def __init__(self, x, y, p0 = None, useParameters = None):
         
@@ -895,7 +908,24 @@ class multiVariableLinFit(_multi_variable_fit):
         return out
 
 
-def createNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+def createNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters: int):
+    """Create a new multi variable fit class from a fitting function.
+
+    Parameters
+    ----------
+    func : Callable
+        The fitting function: func(coefficients, x) -> y, where x is a list of variables.
+    funcNameFunc : Callable
+        Returns a string representation of the fit: funcNameFunc(coefficients) -> str.
+    getVariableUnitsFunc : Callable
+        Returns the units of the coefficients: getVariableUnitsFunc(xUnit, yUnit) -> List[str].
+    nParameters : int
+        The number of coefficients of the fitting function.
+
+    Returns
+    -------
+    A fit class that is initialized with the data: newFit(x, y).
+    """
     
     class newFit(_multi_variable_fit):
         

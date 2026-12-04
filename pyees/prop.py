@@ -162,8 +162,31 @@ propertyUnits = {
     ''
 }
 
-def prop(property, fluid, C = None, **state):
+def prop(property: str, fluid: str | list, C = None, **state):
+    """Look up a material property using CoolProp (through pyfluids).
 
+    Parameters
+    ----------
+    property : str
+        The property to look up, e.g. 'density', 'dynamic_viscosity' or
+        'specific_heat'.
+    fluid : str or list of str
+        The fluid, e.g. 'water' or 'air'. Brines such as 'MEG' and 'MPG'
+        require the concentration C. A list of fluids defines a mixture.
+    C : variable or list of variables, optional
+        The concentration of a brine, or the concentrations of the fluids in
+        a mixture.
+    **state
+        The state of the fluid given as variables, e.g. T, P, rh.
+
+    Returns
+    -------
+    A variable with the value, unit and propagated uncertainty of the property.
+
+    Examples
+    --------
+    >>> rho = prop('density', 'water', T=variable(20, 'C'), P=variable(1, 'bar'))
+    """
     params = list(state.values())
     
     ## determine which of the parameters that are arrayVariables
