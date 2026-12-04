@@ -1,10 +1,10 @@
-from pyees import variable, lin_fit
+from pyees import variable, linFit
 import matplotlib.pyplot as plt
 
 x = variable([3, 4, 5, 6], 'm', [0.15, 0.3, 0.45, 0.6])
 y = variable([10, 20, 30, 40], 'C', [2, 3, 4, 5])
 
-F = lin_fit(x, y)
+F = linFit(x, y)
 
 
 fig, ax = plt.subplots()

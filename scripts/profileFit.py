@@ -5,14 +5,14 @@ import os
 pr = cProfile.Profile()
 from pyees.variable import variable
 from pyees.sheet import sheetsFromFile
-from pyees.fit import pol_fit
+from pyees.fit import polFit
 
 repoRoot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = sheetsFromFile(os.path.join(repoRoot, "tests", "data", "profileFitData.xls"), "A-G")
 data.Time /= variable(1, 's')
 
 pr.enable()
-f = pol_fit(data.Time, data.t)
+f = polFit(data.Time, data.t)
 pr.disable()
 print(f)
 

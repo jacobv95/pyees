@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 import matplotlib.pyplot as plt
 
-from pyees.fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, createNewFitClass, multi_variable_lin_fit, createNewMultiVariableFitClass
+from pyees.fit import linFit, powFit, polFit, expFit, logisticFit, variable, createNewFitClass, multiVariableLinFit, createNewMultiVariableFitClass
 
 showPlots = False
 
@@ -51,7 +51,7 @@ class test(unittest.TestCase):
             y = [10] * i
             x = variable(x, 'm')
             y = variable(y, 'C', uncert=[1] * i)
-            F = pol_fit(x, y, deg=0)
+            F = polFit(x, y, deg=0)
             Fa = F.coefficients[0]
             self.assertAlmostEqual(Fa.value, 10)
             self.assertEqual(str(Fa.unit), 'C')
@@ -61,7 +61,7 @@ class test(unittest.TestCase):
         ## fit fromtable 6.1 in "Measurements and their uncertanties" by Ifan G. Hughes
         frequency = variable([10,20,30,40,50,60,70,80,90,100,110], 'Hz')
         voltage = variable([16, 45, 64, 75,70,115, 142, 167, 183, 160, 221], 'mV', [5,5,5,5,30,5,5,5,5,30,5])
-        fit = lin_fit(frequency, voltage)
+        fit = linFit(frequency, voltage)
         
         a,b = fit.coefficients
         self.assertEqual(str(a), '2.03 +/- 0.05 [mV/Hz]')
@@ -118,7 +118,7 @@ class test(unittest.TestCase):
         x = variable(x, 'm')
         y = variable(y, 'C')
 
-        F = lin_fit(x, y)
+        F = linFit(x, y)
         Fa = F.coefficients[0]
         Fb = F.coefficients[1]
 
@@ -141,7 +141,7 @@ class test(unittest.TestCase):
         x = variable(x, 'm')
         y = variable(y, 'C')
 
-        F = pol_fit(x, y)
+        F = polFit(x, y)
         Fa = F.coefficients[0]
         Fb = F.coefficients[1]
         Fc = F.coefficients[2]
@@ -169,7 +169,7 @@ class test(unittest.TestCase):
         x = variable(x, 'm')
         y = variable(y, 'C')
 
-        F = pol_fit(x, y, deg=3)
+        F = polFit(x, y, deg=3)
         Fa = F.coefficients[0]
         Fb = F.coefficients[1]
         Fc = F.coefficients[2]
@@ -193,7 +193,7 @@ class test(unittest.TestCase):
     def testExpFit(self):   
         x = variable([20, 30, 40, 50, 60, 70, 80, 90, 100])
         y = variable([2.7331291071103,4.83637470698903,7.76023628649736,12.92164947233590,19.26005212361100,29.98037228450110,58.70407550133760,82.8915749115424,144.581793442337], 'kg/m3') 
-        f = exp_fit(x,y)
+        f = expFit(x,y)
         
         a,b,c  = f.coefficients
         self.assertEqual(b.unit, '1')
@@ -207,7 +207,7 @@ class test(unittest.TestCase):
         y = variable([2.7331291071103,4.83637470698903,7.76023628649736,12.92164947233590,19.26005212361100,29.98037228450110,58.70407550133760,82.8915749115424,144.581793442337], 'kg/m3') 
 
         with self.assertRaises(Exception) as context:
-            f = exp_fit(x,y, p0 = [1,1,1,1])
+            f = expFit(x,y, p0 = [1,1,1,1])
         self.assertTrue('The variable "x" cannot have a unit' in str(context.exception))
        
     def testPolFitUnits(self):
@@ -220,7 +220,7 @@ class test(unittest.TestCase):
         x = variable(x, 'm')
         y = variable(y, 'C')
 
-        F = pol_fit(x, y, useParameters=[True, False, True])
+        F = polFit(x, y, useParameters=[True, False, True])
 
         F.predict(x)
 
@@ -251,7 +251,7 @@ class test(unittest.TestCase):
 
 
 
-        f = multi_variable_lin_fit( [1 / T, P, RH, T * P, T * RH], D)
+        f = multiVariableLinFit( [1 / T, P, RH, T * P, T * RH], D)
 
         res = [
             variable(20.20928106, 'kg-DELTAK/m3', 7e-08),
@@ -344,7 +344,7 @@ class test(unittest.TestCase):
     def testPowFit(self):    
         x = variable([20, 30, 40, 50, 60, 70, 80, 90, 100])
         y = variable([2735.968626, 5013.971519, 6501.553987, 10229.42877, 10745.50817, 14982.43969, 17657.04326, 20032.85742, 23085.80822], 'kg/m3') 
-        f = pow_fit(x,y, p0 = [50,1,0])
+        f = powFit(x,y, p0 = [50,1,0])
         
         a,b,c  = f.coefficients
         self.assertEqual(b.unit, '1')
@@ -359,7 +359,7 @@ class test(unittest.TestCase):
         y = variable([2.7331291071103,4.83637470698903,7.76023628649736,12.92164947233590,19.26005212361100,29.98037228450110,58.70407550133760,82.8915749115424,144.581793442337], 'kg/m3') 
 
         with self.assertRaises(Exception) as context:
-            f = pow_fit(x,y)
+            f = powFit(x,y)
         self.assertTrue('The variable "x" cannot have a unit' in str(context.exception))
        
 
@@ -369,7 +369,7 @@ class test(unittest.TestCase):
         
         x = variable([20, 30, 40, 50, 60, 70, 80, 90, 100])
         y = variable([2.007250271, 5.427429172, 14.89534516, 35.10172629, 64.20820482, 98.38607319, 101.7200864, 114.0915575, 132.427977], 'kg/m3') 
-        f = logistic_fit(x,y)
+        f = logisticFit(x,y)
 
         a,b,c = f.coefficients
 
@@ -385,7 +385,7 @@ class test(unittest.TestCase):
         y = variable([2.7331291071103,4.83637470698903,7.76023628649736,12.92164947233590,19.26005212361100,29.98037228450110,58.70407550133760,82.8915749115424,144.581793442337], 'kg/m3') 
 
         with self.assertRaises(Exception) as context:
-            f = logistic_fit(x,y, p0 = [1,1,1])
+            f = logisticFit(x,y, p0 = [1,1,1])
         self.assertTrue('The variable "x" cannot have a unit' in str(context.exception))
     
     def testNewFit(self):
@@ -409,7 +409,7 @@ class test(unittest.TestCase):
         y = variable([2,4,6], 'C')
         f1 = newFit(x,y)
 
-        f2 = pol_fit(x, y, useParameters=[True, False, False])
+        f2 = polFit(x, y, useParameters=[True, False, False])
         self.assertEqual(f1.coefficients[0], f2.coefficients[0])
         
 
@@ -435,7 +435,7 @@ class test(unittest.TestCase):
         y = variable([2,4,6], 'C')
         f1 = newFit(x,y)
 
-        f2 = pol_fit(x, y, useParameters=[True, False, True])
+        f2 = polFit(x, y, useParameters=[True, False, True])
         self.assertEqual(f1.coefficients[0], f2.coefficients[0])
         self.assertEqual(f1.coefficients[1], f2.coefficients[2])
         
@@ -469,18 +469,18 @@ class test(unittest.TestCase):
         ## nan values in x or y are filtered out before the regression
         x = variable([1, 2, np.nan, 3, 4], 'm')
         y = variable([2, 4, 100, 6, 8], 'C')
-        f1 = lin_fit(x, y)
+        f1 = linFit(x, y)
 
         x = variable([1, 2, 3, 4], 'm')
         y = variable([2, 4, 6, 8], 'C')
-        f2 = lin_fit(x, y)
+        f2 = linFit(x, y)
 
         self.assertAlmostEqual(f1.coefficients[0].value, f2.coefficients[0].value)
         self.assertAlmostEqual(f1.coefficients[1].value, f2.coefficients[1].value)
 
         y = variable([2, 4, np.nan, 6, 8], 'C')
         x = variable([1, 2, 100, 3, 4], 'm')
-        f3 = lin_fit(x, y)
+        f3 = linFit(x, y)
         self.assertAlmostEqual(f3.coefficients[0].value, f2.coefficients[0].value)
 
     def testMultiVariableFitUnitCheck(self):
@@ -491,7 +491,7 @@ class test(unittest.TestCase):
         x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
         x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])
         y = variable([10, 5, 20, 15], 'C', [0.5, 0.5, 0.5, 0.5])
-        f = multi_variable_lin_fit([x1, x2], y)
+        f = multiVariableLinFit([x1, x2], y)
 
         ## the two planes have different x units and cannot share a matplotlib axes
         fig, ax = plt.subplots()
@@ -528,10 +528,10 @@ class test(unittest.TestCase):
         x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
         x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])
         y = variable([10, 5, 20, 15], 'C', [0.5, 0.5, 0.5, 0.5])
-        f = multi_variable_lin_fit([x1, x2], y)
+        f = multiVariableLinFit([x1, x2], y)
 
         x3 = variable([2,1,4,3], 'A', [0.1, 0.1, 0.1, 0.1])
-        g = multi_variable_lin_fit([x1, x3], y)
+        g = multiVariableLinFit([x1, x3], y)
 
         ## the unit check works for 3d plots on plotly figures
         fig = go.Figure()
@@ -546,7 +546,7 @@ class test(unittest.TestCase):
     def testDeprecatedUncertaintyAliases(self):
         x = variable([1,2,3], 'm', [0.1, 0.2, 0.3])
         y = variable([2,4,6], 'C', [0.2, 0.4, 0.6])
-        f = lin_fit(x, y)
+        f = linFit(x, y)
 
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots()
@@ -557,6 +557,25 @@ class test(unittest.TestCase):
         with self.assertWarns(DeprecationWarning):
             f.scatterUncertatyAsEllipses(ax)
         plt.close(fig)
+
+    def testDeprecatedSnakeCaseAliases(self):
+        import pyees
+        import pyees.fit
+
+        x = variable([1,2,3], 'm')
+        y = variable([2,4,6], 'C')
+
+        with self.assertWarns(DeprecationWarning):
+            oldLinFit = pyees.lin_fit
+        self.assertIs(oldLinFit, linFit)
+
+        with self.assertWarns(DeprecationWarning):
+            oldPolFit = pyees.fit.pol_fit
+        self.assertIs(oldPolFit, polFit)
+        self.assertIsInstance(oldPolFit(x, y), polFit)
+
+        with self.assertRaises(AttributeError):
+            pyees.fit.doesNotExist
 
     def testMonteCarloPolFit(self):   
         from odrpack import odr_fit
@@ -648,7 +667,7 @@ class test(unittest.TestCase):
         ## using pyees
         x = variable(xValue, '1', xUncert)
         y = variable(yValue, '1', yUncert)
-        f = pol_fit(x,y)
+        f = polFit(x,y)
 
 
         for i in range(nParameters):
@@ -678,7 +697,7 @@ class test(unittest.TestCase):
         ## define some data and create a fit-object
         x = variable([1,2,3], 'min', [0.3, 1.2, 2.1])
         y = variable([5,9,11], 'L', [2.5, 5.3, 7.8])
-        f = lin_fit(x,y)
+        f = linFit(x,y)
         
         ## create a figure using matplotlib
         import matplotlib.pyplot as plt
@@ -767,9 +786,9 @@ class test(unittest.TestCase):
         import plotly.graph_objects as go
         from plotly.subplots import make_subplots
 
-        f = lin_fit(variable([1,2,3], 'min', [0.3, 1.2, 2.1]), variable([5,9,11], 'L', [2.5, 5.3, 7.8]))
-        g = lin_fit(variable([1,2,3], 'm'), variable([5,9,11], 'L'))
-        h = lin_fit(variable([1,2,3], 'min'), variable([5,9,11], 'C'))
+        f = linFit(variable([1,2,3], 'min', [0.3, 1.2, 2.1]), variable([5,9,11], 'L', [2.5, 5.3, 7.8]))
+        g = linFit(variable([1,2,3], 'm'), variable([5,9,11], 'L'))
+        h = linFit(variable([1,2,3], 'min'), variable([5,9,11], 'C'))
 
         ## a fit with a different x unit cannot be drawn on the same figure
         fig = go.Figure()

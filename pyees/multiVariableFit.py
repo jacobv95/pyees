@@ -853,7 +853,7 @@ class _multi_variable_fit(_fit):
             raise ValueError('The axes has to be a matplotlib axes or a plotly graphs object')
     
 
-class multi_variable_lin_fit(_multi_variable_fit):
+class multiVariableLinFit(_multi_variable_fit):
     
     def __init__(self, x, y, p0 = None, useParameters = None):
         
@@ -930,7 +930,7 @@ def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nPar
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
     from plotly import graph_objects as go
-    from pyees.singleVariableFit import lin_fit
+    from pyees.singleVariableFit import linFit
     
     fig, ax1 = plt.subplots()
 
@@ -940,11 +940,11 @@ if __name__ == "__main__":
     x = variable([1,2,3], 'L/min', [0.1, 0.2, 0.3])
     y = variable([4,3,2], 'mbar', [0.2, 0.3, 0.4])
     z = variable([7,5,4], 'A', [0.7, 0.5, 0.4])
-    f = lin_fit(x, y)
+    f = linFit(x, y)
     f.scatter(ax1)
     f.addUnitToLabels(ax1)
     
-    f = lin_fit(x, -z)
+    f = linFit(x, -z)
     f.scatter(ax2)
     f.addUnitToLabels(ax2)
     fig.tight_layout()

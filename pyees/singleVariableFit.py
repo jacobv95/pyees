@@ -992,7 +992,7 @@ class _fit():
             
 
 
-class dummy_fit(_fit):
+class dummyFit(_fit):
     """Create a dummy fit of the input data. No regression is performed when creating a dummy fit. The dummy fit object is onely used to easily plot the data
     
     Parameters:
@@ -1024,7 +1024,7 @@ class dummy_fit(_fit):
         return '1'
 
 
-class exp_fit(_fit):
+class expFit(_fit):
     """Create an exponential fit of the input data and easily plot the regression.
     
     f(x) = a * exp(b * x) + c
@@ -1058,7 +1058,7 @@ class exp_fit(_fit):
         return fr'$a\cdot b^(b\cdot x)+d,\quad a={a.__str__(pretty = True)}, \quad b={b.__str__(pretty = True)}, \quad c={c.__str__(pretty = True)}$'
 
 
-class pow_fit(_fit):
+class powFit(_fit):
     """Create a power fit of the input data and easily plot the regression.
     
     f(x) = a * x**b + c
@@ -1092,7 +1092,7 @@ class pow_fit(_fit):
         return fr'$a x^b+c,\quad a={self.coefficients[0].__str__(pretty = True)}, \quad b={self.coefficients[1].__str__(pretty = True)}, \quad b={self.coefficients[1].__str__(pretty = True)}$'
 
 
-def lin_fit(x : variable, y: variable, p0 : List[float] = None, useParameters : List[bool] | None = None):
+def linFit(x : variable, y: variable, p0 : List[float] = None, useParameters : List[bool] | None = None):
     """Create a linear fit of the input data and easily plot the regression.
     
     f(x) = a*x + b
@@ -1107,10 +1107,10 @@ def lin_fit(x : variable, y: variable, p0 : List[float] = None, useParameters : 
     useParameters : List(double) = None
         Wheater or not to use the parameters in order (a,b). If an element is set to "False", then the parameter is fixed to the initial guess
     """
-    return pol_fit(x, y, deg=1, p0=p0, useParameters=useParameters)
+    return polFit(x, y, deg=1, p0=p0, useParameters=useParameters)
 
 
-class pol_fit(_fit):
+class polFit(_fit):
     """Create a polynomial fit of the input data and easily plot the regression.
     
     f(x) = sum_0^n ( a_i * x**(n-i) )
@@ -1171,7 +1171,7 @@ class pol_fit(_fit):
         return out
 
 
-class logistic_fit(_fit):
+class logisticFit(_fit):
     """Create a logistic fit of the input data and easily plot the regression.
     
     f(x) = L / (1 + exp(-k * (x - x0)))

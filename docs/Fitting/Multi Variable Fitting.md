@@ -8,8 +8,8 @@ The package includes a tool to produce fits. The following fits are known
 The dummy fit will always return a constant function with a value of 1. This "fit" is used to easily plot data.
 
 ```
-F_dummy = dummy_fit(x: list[variable], y: variable)
-F_lin = lin_fit(x: list[variable], y: variable, p0: list[float] | None = None, useParameters : list[bool] | None = None)
+F_dummy = dummyFit(x: list[variable], y: variable)
+F_lin = linFit(x: list[variable], y: variable, p0: list[float] | None = None, useParameters : list[bool] | None = None)
 ```
  - x is the x data used to generate the regression
  - y is the y data used to generate the regression
