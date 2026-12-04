@@ -162,7 +162,9 @@ class _fit():
 
 
 
-        # create the regression
+        # create the regression. x values without uncertainty get a near-zero
+        # sigma instead of being held fixed: the resulting coefficient
+        # uncertainties match the validated reference values more closely
         np.seterr('ignore')
         regression = odr_fit(
             lambda x, beta: self._func(beta, x),

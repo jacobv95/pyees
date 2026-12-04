@@ -577,6 +577,79 @@ class test(unittest.TestCase):
         with self.assertRaises(AttributeError):
             pyees.fit.doesNotExist
 
+    def testMultiVariableFitPlotting(self):
+        import matplotlib.pyplot as plt
+        import plotly.graph_objects as go
+
+        x1 = variable([1,2,3,4], 'm', [0.1, 0.1, 0.1, 0.1])
+        x2 = variable([2,1,4,3], 's', [0.1, 0.1, 0.1, 0.1])
+        y = variable([10, 5, 20, 15], 'C', [0.5, 0.5, 0.5, 0.5])
+        f = multiVariableLinFit([x1, x2], y)
+
+        ## in-plane plotting on matplotlib axes
+        for index, xUnit in [(0, 'm'), (1, 's')]:
+            fig, ax = plt.subplots()
+            f.scatterInPlane(ax, index)
+            f.plotInPlane(ax, index)
+            f.plotDataInPlane(ax, index)
+            f.plotUncertaintyInPlane(ax, index)
+            f.scatterResidualsInPlane(ax, index)
+            f.scatterNormalizedResidualsInPlane(ax, index)
+            f.plotResidualsInPlane(ax, index)
+            f.plotUncertaintyOfInputsInPlane(ax, index)
+            self.assertGreater(len(ax.lines) + len(ax.containers), 0)
+            self.assertGreater(len(ax.patches), 0)
+            f.addUnitToLabels(ax, index)
+            self.assertIn(xUnit, ax.get_xlabel())
+            self.assertIn('C', ax.get_ylabel())
+            plt.close(fig)
+
+        ## in-plane plotting on a plotly figure
+        fig = go.Figure()
+        for plotMethod in [f.scatterInPlane, f.plotInPlane, f.plotDataInPlane,
+                           f.plotUncertaintyInPlane, f.scatterResidualsInPlane,
+                           f.scatterNormalizedResidualsInPlane, f.plotResidualsInPlane]:
+            nTraces = len(fig.data)
+            plotMethod(fig, 0)
+            self.assertGreater(len(fig.data), nTraces)
+        f.addUnitToLabels(fig, 0)
+        self.assertIn('m', fig.layout.xaxis.title.text)
+        self.assertIn('C', fig.layout.yaxis.title.text)
+
+        ## 3d plotting on matplotlib axes
+        fig = plt.figure()
+        ax = fig.add_subplot(projection='3d')
+        f.scatter3D(ax)
+        f.plot3D(ax, n=10)
+        f.plotUncertainty3D(ax, n=10)
+        f.plotResiduals3D(ax)
+        f.addUnitToLabels3D(ax)
+        self.assertIn('m', ax.get_xlabel())
+        self.assertIn('s', ax.get_ylabel())
+        self.assertIn('C', ax.get_zlabel())
+        plt.close(fig)
+
+        ## 3d plotting on a plotly figure
+        fig = go.Figure()
+        f.scatter3D(fig)
+        self.assertEqual(len(fig.data), 1)
+        f.plot3D(fig, n=10)
+        self.assertEqual(len(fig.data), 2)
+        f.addUnitToLabels3D(fig)
+        self.assertIn('m', fig.layout.scene.xaxis.title.text)
+        self.assertIn('s', fig.layout.scene.yaxis.title.text)
+        self.assertIn('C', fig.layout.scene.zaxis.title.text)
+
+        ## predict evaluates the fit
+        prediction = f.predict([variable([1], 'm'), variable([2], 's')])
+        self.assertEqual(str(prediction.unit), 'C')
+
+        ## 3d plotting requires exactly two independent variables
+        g = multiVariableLinFit([x1, x2, variable([5,6,7,8], 'A', [0.1]*4)], y)
+        with self.assertRaises(ValueError) as context:
+            g.scatter3D(go.Figure())
+        self.assertIn('exactly two independent variable', str(context.exception))
+
     def testMonteCarloPolFit(self):   
         from odrpack import odr_fit
         np.random.seed(42)  # the test compares distributions; a seed keeps it deterministic

@@ -390,6 +390,40 @@ class test(unittest.TestCase):
             dat = sheetsFromFile(os.path.join(dataDir, 'data10.xlsx'), 'A-B')
         self.assertTrue("There is no valid data in the data sheet" in str(context.exception))
 
+    def testSaveCsv(self):
+        import tempfile
+        import csv as csvModule
+
+        dat = sheetsFromFile(os.path.join(dataDir, 'data2.xlsx'), 'A-B', 'C-D')
+        with tempfile.TemporaryDirectory() as outDir:
+            path = os.path.join(outDir, 'out.csv')
+            fileFromSheets(dat, path)
+            with open(path, newline='', encoding='utf-8') as fh:
+                rows = list(csvModule.reader(fh))
+            ## the file contains a name row, a unit row and one row per data point
+            self.assertEqual(len(rows), 2 + len(dat))
+            self.assertEqual(len(rows[0]), 2)
+            self.assertTrue(all('±' in cell for cell in rows[2]))
+
+            ## the uncertainties can be excluded
+            pathNoUncert = os.path.join(outDir, 'outNoUncert.csv')
+            fileFromSheets(dat, pathNoUncert, showUncert=False)
+            with open(pathNoUncert, newline='', encoding='utf-8') as fh:
+                rowsNoUncert = list(csvModule.reader(fh))
+            self.assertTrue(all('±' not in cell for cell in rowsNoUncert[2]))
+
+            ## only a single sheet can be saved to a csv file
+            with self.assertRaises(ValueError):
+                fileFromSheets([dat, dat], os.path.join(outDir, 'multi.csv'))
+
+            ## sheet names cannot be used with csv files
+            with self.assertRaises(ValueError):
+                fileFromSheets(dat, os.path.join(outDir, 'named.csv'), 'Name')
+
+            ## unsupported extensions raise
+            with self.assertRaises(ValueError):
+                fileFromSheets(dat, os.path.join(outDir, 'out.pdf'))
+
     def testSaveSheet(self):
 
         import tempfile
