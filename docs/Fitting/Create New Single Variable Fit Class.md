@@ -1,10 +1,10 @@
-# Crate new single variable fit class
+# Create new single variable fit class
 
 
 Pyees includes a method to create a new single variable fitting class.
 
 ```
-crateNewFitClass(func: Callable, funcNameFunc: Callable, getVariableUnitsFunc: Callable, nParameters: int) -> fit
+createNewFitClass(func: Callable, funcNameFunc: Callable, getVariableUnitsFunc: Callable, nParameters: int) -> fit
 ```
 
 The method takes 4 arguments, 3 of which has to be callable. These 3 callables has to have the following structure
@@ -41,7 +41,7 @@ def getVariableUnitsFunc(xUnit, yUnit):
 nParameters = 1
 
 ## create a new class
-newFit = crateNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
+newFit = createNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
 
 ## define x and y variables to fit the class to
 x = variable([1,2,3], 'm')

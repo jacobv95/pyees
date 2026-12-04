@@ -1991,6 +1991,28 @@ class test(unittest.TestCase):
         self.assertAlmostEqual(c.uncert, np.sqrt(
             (gradA * a.uncert)**2 + (gradB * b.uncert)**2))
 
+    def testLogarithmicDoesNotMutateInputs(self):
+        a = variable(1.1, 'B', 0.1)
+        b = variable(19, 'dB', 1.2)
+        logarithmic.add(a, b)
+        self.assertEqual(a.unit, 'B')
+        self.assertEqual(a.value, 1.1)
+        self.assertEqual(a.uncert, 0.1)
+        self.assertEqual(b.unit, 'dB')
+        self.assertEqual(b.value, 19)
+        self.assertEqual(b.uncert, 1.2)
+
+        logarithmic.sub(b, a)
+        self.assertEqual(a.unit, 'B')
+        self.assertEqual(a.value, 1.1)
+        self.assertEqual(b.unit, 'dB')
+        self.assertEqual(b.value, 19)
+
+        d = variable([11, 19], 'dB', [0.1, 1.2])
+        logarithmic.mean(d)
+        self.assertEqual(d.unit, 'dB')
+        np.testing.assert_array_equal(d.value, [11, 19])
+
     def testSubtractBel(self):
         a = variable(11, 'dB', 0.1)
         b = variable(19, 'dB', 1.2)

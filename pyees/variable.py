@@ -1,5 +1,6 @@
 
 import numpy as np
+from copy import deepcopy
 from .unit import unit
 
 
@@ -8,62 +9,44 @@ class logarithmic:
         pass
 
     @staticmethod
-    def add(a, b):
-        aUnit = a.unit
-        bUnit = b.unit
+    def _resultUnit(a, b):
+        if a.unit == b.unit:
+            return a.unit
+        if a._unitObject.getUnitWithoutPrefix() == b._unitObject.getUnitWithoutPrefix():
+            return a._unitObject.getUnitWithoutPrefix()
+        return 'Np'
 
-        if (aUnit == bUnit):
-            cUnit = aUnit
-        else:
-            if (a._unitObject.getUnitWithoutPrefix() == b._unitObject.getUnitWithoutPrefix()):
-                cUnit = a._unitObject.getUnitWithoutPrefix()
-            else:
-                cUnit = 'Np'
+    @staticmethod
+    def _combine(a, b, operation):
+        cUnit = logarithmic._resultUnit(a, b)
 
+        # work on copies so the inputs are never mutated; copy jointly to preserve
+        # any shared dependencies between a and b
+        a, b = deepcopy((a, b))
         a.convert('1')
         b.convert('1')
 
-        c = a + b
-
-        a.convert(aUnit)
-        b.convert(bUnit)
+        c = operation(a, b)
         c.convert(cUnit)
 
         return c
+
+    @staticmethod
+    def add(a, b):
+        return logarithmic._combine(a, b, lambda a, b: a + b)
 
     @staticmethod
     def sub(a, b):
-        aUnit = a.unit
-        bUnit = b.unit
-
-        if (aUnit == bUnit):
-            cUnit = aUnit
-        else:
-            if (a._unitObject.getUnitWithoutPrefix() == b._unitObject.getUnitWithoutPrefix()):
-                cUnit = a._unitObject.getUnitWithoutPrefix()
-            else:
-                cUnit = 'Np'
-
-        a.convert('1')
-        b.convert('1')
-
-        c = a - b
-
-        a.convert(aUnit)
-        b.convert(bUnit)
-        c.convert(cUnit)
-
-        return c
+        return logarithmic._combine(a, b, lambda a, b: a - b)
 
     @staticmethod
     def mean(a):
-        
         aUnit = a.unit
+
+        a = deepcopy(a)
         a.convert('1')
 
         b = np.mean(a)
-
-        a.convert(aUnit)
         b.convert(aUnit)
 
         return b

@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pytest
 
-from pyees.fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, crateNewFitClass, multi_variable_lin_fit, crateNewMultiVariableFitClass
+from pyees.fit import lin_fit, pow_fit, pol_fit, exp_fit, logistic_fit, variable, createNewFitClass, multi_variable_lin_fit, createNewMultiVariableFitClass
 
 showPlots = False
 
@@ -21,7 +21,7 @@ def gaussianFuncName(B):
     mu,sigma,y_mu = B
     return fr'$y_mu \cdot exp(-(x-mu)^2/(2 sigma ^ 2)),\quad mu={mu.__str__(pretty = True)}, \quad sigma={sigma.__str__(pretty = True)}, \quad y_mu={y_mu.__str__(pretty = True)}$'
 
-gaussian = crateNewFitClass(gaussianFunc, gaussianFuncName, gaussianFuncVariableUnits, 3)
+gaussian = createNewFitClass(gaussianFunc, gaussianFuncName, gaussianFuncVariableUnits, 3)
 
 
 def absolutePowerFuncVariableUnits(xUnit, yUnit):
@@ -35,7 +35,7 @@ def absolutePowerFuncName(B):
     mu,nu,y_mu = B
     return fr'$ y_mu*abs(x-mu)^*u,\quad mu={mu.__str__(pretty = True)}, \quad nu={nu.__str__(pretty = True)}, \quad y_mu={y_mu.__str__(pretty = True)}$'
 
-absolute_power = crateNewFitClass(absolutePowerFunc, absolutePowerFuncName, absolutePowerFuncVariableUnits, 3)
+absolute_power = createNewFitClass(absolutePowerFunc, absolutePowerFuncName, absolutePowerFuncVariableUnits, 3)
 
 
 
@@ -321,7 +321,7 @@ class test(unittest.TestCase):
             a,b,c,d,e,f = coefficients
             return f"a / T + b * P + c * RH + d * T * P + e * T * RH + f, a = {a}, b = {b}, c = {c}, d = {d}, e = {e}, f = {f}"
 
-        fit = crateNewMultiVariableFitClass(func, func_name, getVariableUnits, 6)
+        fit = createNewMultiVariableFitClass(func, func_name, getVariableUnits, 6)
         f = fit([T,P,RH], D)
 
 
@@ -403,7 +403,7 @@ class test(unittest.TestCase):
         
         nParameters = 1
         
-        newFit = crateNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
+        newFit = createNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
 
 
         x = variable([1,2,3], 'm')
@@ -429,7 +429,7 @@ class test(unittest.TestCase):
         
         nParameters = 2
         
-        newFit = crateNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
+        newFit = createNewFitClass(func, funcName, getVariableUnitsFunc, nParameters)
 
 
         x = variable([1,2,3], 'm')
@@ -442,6 +442,30 @@ class test(unittest.TestCase):
         
         
         
+    def testDeprecatedCrateAliases(self):
+        from pyees.fit import crateNewFitClass, crateNewMultiVariableFitClass
+
+        def func(B, x):
+            a = B[0]
+            return a*x
+
+        def funcName(coefficients):
+            return f'a*x, a={coefficients[0]}'
+
+        def getVariableUnitsFunc(xUnit, yUnit):
+            return [yUnit / xUnit]
+
+        with self.assertWarns(DeprecationWarning):
+            aliasFit = crateNewFitClass(func, funcName, getVariableUnitsFunc, 1)
+        x = variable([1,2,3], 'm')
+        y = variable([2,4,6], 'C')
+        f1 = aliasFit(x, y)
+        f2 = createNewFitClass(func, funcName, getVariableUnitsFunc, 1)(x, y)
+        self.assertEqual(f1.coefficients[0], f2.coefficients[0])
+
+        with self.assertWarns(DeprecationWarning):
+            crateNewMultiVariableFitClass(func, funcName, getVariableUnitsFunc, 1)
+
     def testMonteCarloPolFit(self):   
         import scipy.odr as odr     
         def func(B,x):

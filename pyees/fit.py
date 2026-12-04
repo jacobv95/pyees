@@ -1160,7 +1160,7 @@ class logistic_fit(_fit):
 
 
 
-def crateNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+def createNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
     
     class newFit(_fit):
         
@@ -2034,7 +2034,7 @@ class multi_variable_lin_fit(_multi_variable_fit):
         return out
 
 
-def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+def createNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
     
     class newFit(_multi_variable_fit):
         
@@ -2059,9 +2059,16 @@ def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nPar
     return newFit
 
 
+def crateNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+    """Deprecated alias of createNewFitClass, kept for backwards compatibility."""
+    warnings.warn("crateNewFitClass is deprecated; use createNewFitClass instead", DeprecationWarning, stacklevel=2)
+    return createNewFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters)
 
-    
 
+def crateNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters):
+    """Deprecated alias of createNewMultiVariableFitClass, kept for backwards compatibility."""
+    warnings.warn("crateNewMultiVariableFitClass is deprecated; use createNewMultiVariableFitClass instead", DeprecationWarning, stacklevel=2)
+    return createNewMultiVariableFitClass(func, funcNameFunc, getVariableUnitsFunc, nParameters)
 
 
 if __name__ == "__main__":

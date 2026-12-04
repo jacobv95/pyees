@@ -1,11 +1,11 @@
-# Crate new multi variable fit class
+# Create new multi variable fit class
 
 
 
-Pyees includes a method to create a new single variable fitting class.
+Pyees includes a method to create a new multi variable fitting class.
 
 ```
-crateNewFitClass(func: Callable, funcNameFunc: Callable, getVariableUnitsFunc: Callable, nParameters: int) -> fit
+createNewMultiVariableFitClass(func: Callable, funcNameFunc: Callable, getVariableUnitsFunc: Callable, nParameters: int) -> fit
 ```
 
 The method takes 4 arguments, 3 of which has to be callable. These 3 callables has to have the following structure
