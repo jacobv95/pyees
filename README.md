@@ -38,19 +38,21 @@ The scope of this package is to
  - look up material properties
 
 ## Documentation
-The documentation is split to parts:
- - [Variables](/docs/Variables/Variables.md)
-   - [Units](/docs/Units/Units.md)
-     - [Temperature](/docs/Units/Temperature.md)
-     - [Add new unit](/docs/Units/Add%20new%20units.md)
-     - [Logarithmic units](/docs/Units/Logarithmic%20units.md)
- - [Sheets](/docs/Sheets/Sheet.md)
- - [Single variable fit](/docs/Fitting/Single%20Variable%20Fitting.md)
-   - [Create new fit class](/docs/Fitting/Create%20New%20Single%20Variable%20Fit%20Class.md)
- - [Multi variable fit](/docs/Fitting/Multi%20Variable%20Fitting.md)
-   - [Create new fit class](/docs/Fitting/Create%20New%20Multi%20Variable%20Fit.md)
- - [Prop](/docs/Prop/Prop.md)
- - [Solving](/docs/Solving/Solving.md)
+The documentation lives in the [project wiki](https://github.com/jacobv95/pyees/wiki):
+ - [Variables](https://github.com/jacobv95/pyees/wiki/Variables)
+   - [Units](https://github.com/jacobv95/pyees/wiki/Units)
+     - [Temperature](https://github.com/jacobv95/pyees/wiki/Temperature)
+     - [Add new units](https://github.com/jacobv95/pyees/wiki/Add-new-units)
+     - [Logarithmic units](https://github.com/jacobv95/pyees/wiki/Logarithmic-units)
+ - [Sheets](https://github.com/jacobv95/pyees/wiki/Sheets)
+ - [Single variable fit](https://github.com/jacobv95/pyees/wiki/Single-Variable-Fitting)
+   - [Create new fit class](https://github.com/jacobv95/pyees/wiki/Create-New-Single-Variable-Fit-Class)
+ - [Multi variable fit](https://github.com/jacobv95/pyees/wiki/Multi-Variable-Fitting)
+   - [Create new fit class](https://github.com/jacobv95/pyees/wiki/Create-New-Multi-Variable-Fit)
+ - [Prop](https://github.com/jacobv95/pyees/wiki/Prop)
+ - [Solving](https://github.com/jacobv95/pyees/wiki/Solving)
+
+Runnable examples are found in the [examples folder](/examples).
 
 ## Dependencies
 numpy, scipy, odrpack, matplotlib, plotly, pyfluids, python-calamine and openpyxl. All are installed automatically by pip.
