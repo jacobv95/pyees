@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyees"
+version = "2.5.0"
+description = "EES but for python. Pyees can be used to perform uncertainty (error) propagation. Furthermore, it can solve nonlinear systems of equations and look up material properties."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [{ name = "Jacob Vestergaard", email = "jacobvestergaard95@gmail.com" }]
+keywords = ["python", "data processing", "uncertainty", "EES"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "pyfluids",
+    "python_calamine",
+    "openpyxl",
+    "xlwt",
+]
+
+[project.urls]
+Homepage = "https://github.com/jacobv95/pyees"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["pyees*"]
+exclude = ["pyees.testData*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

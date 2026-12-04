@@ -1,10 +1,12 @@
 # pyees
-EES is a nice program with a lot of uses. However, the syntax is poor and the it can be quite combersome to import and export data and figures. Therefore pyees was created.
+EES is a nice program with a lot of uses. However, the syntax is poor and it can be quite cumbersome to import and export data and figures. Therefore pyees was created.
 
-pyees is compiled using cython for Python 3.12
+pyees is a pure Python package and requires Python 3.10 or newer.
 
 # How to install
 Just run ```pip install pyees```
+
+To install from source, clone this repository and run ```pip install .``` from the repository root.
 
 ## Scope of this package
 The scope of this package is to
