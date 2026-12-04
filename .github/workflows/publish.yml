@@ -1,0 +1,43 @@
+# Publishes the package to PyPI when a version tag (e.g. v2.5.0) is pushed.
+#
+# Uses PyPI trusted publishing (no API token needed). Before the first use,
+# register this repository as a trusted publisher for the pyees project at
+# https://pypi.org/manage/project/pyees/settings/publishing/ with:
+#   owner: jacobv95, repository: pyees,
+#   workflow: publish.yml, environment: pypi
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build distributions
+        run: |
+          pip install build
+          python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

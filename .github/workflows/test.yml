@@ -21,7 +21,7 @@ jobs:
       - name: Install package
         run: pip install -e .[test]
       - name: Run tests
-        run: pytest tests -q
+        run: pytest tests -q --cov=pyees --cov-report=term
 
   lint:
     runs-on: ubuntu-latest

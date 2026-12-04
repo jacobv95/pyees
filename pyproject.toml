@@ -33,7 +33,7 @@ dependencies = [
 Homepage = "https://github.com/jacobv95/pyees"
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "pytest-cov"]
 
 [tool.setuptools.packages.find]
 include = ["pyees*"]
